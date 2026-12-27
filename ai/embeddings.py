@@ -1,8 +1,8 @@
-from sentence_transformers import SentenceTransformer
+from fastembed import TextEmbedding
 
 print("Loading embedding model...")
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+model = TextEmbedding("sentence-transformers/all-MiniLM-L6-v2")
 
 
 def create_embeddings(texts):
@@ -10,6 +10,6 @@ def create_embeddings(texts):
     Convert a list of text chunks into embedding vectors.
     """
 
-    embeddings = model.encode(texts)
+    embeddings = model.embed(texts)
 
-    return embeddings.tolist()
+    return [embedding.tolist() for embedding in embeddings]
