@@ -1,0 +1,416 @@
+
+/* NAVBAR */
+.sm-navbar {
+  width: 100%;
+  position: relative;
+  z-index: 100;
+
+  background: linear-gradient(
+    100deg,
+    #06164f,
+    #123b91,
+    #35206e
+  );
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sm-nav-container {
+  max-width: 1450px;
+  min-height: 82px;
+  margin: auto;
+  padding: 0 7%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* LOGO */
+.sm-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: rgb(216, 215, 233);
+  font-size: 22px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sm-logo-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 23px;
+
+  background: linear-gradient(
+    135deg,
+    #3145c7,
+    #b36aff
+  );
+
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #9275ff66;
+}
+
+.sm-logo strong {
+  color: #c5a5ff;
+}
+
+/* NAVIGATION LINKS */
+.sm-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.sm-nav-links a {
+  color: #d7e3ff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.sm-nav-links a:hover,
+.sm-nav-links a.active {
+  color: white;
+}
+
+/* ACTION BUTTONS */
+.sm-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.sm-login-btn {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sm-get-started {
+  padding: 12px 19px;
+  border-radius: 10px;
+
+  color: #273a91;
+  background: white;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: 0.3s;
+}
+
+.sm-get-started span {
+  margin-left: 5px;
+}
+
+.sm-get-started:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #00000030;
+}
+
+/* TABLET */
+@media (max-width: 950px) {
+  .sm-nav-container {
+    padding: 0 4%;
+    gap: 15px;
+  }
+
+  .sm-nav-links {
+    gap: 16px;
+  }
+
+  .sm-nav-links a {
+    font-size: 12px;
+  }
+
+  .sm-logo {
+    font-size: 18px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .sm-nav-container {
+    min-height: auto;
+    padding: 18px 20px;
+    flex-wrap: wrap;
+  }
+
+  .sm-nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-top: 12px;
+  }
+
+  .sm-nav-actions {
+    gap: 12px;
+  }
+
+  .sm-get-started {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  .sm-login-btn {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sm-nav-links {
+    gap: 12px;
+  }
+
+  .sm-nav-links a {
+    font-size: 11px;
+  }
+
+  .sm-logo {
+    font-size: 16px;
+  }
+}
+css
+/* ==========================================
+   STUDYMATE AI - PREMIUM EMERALD NAVBAR
+========================================== */
+
+.sm-navbar {
+  background: linear-gradient(
+    110deg,
+    #080F0D 0%,
+    #10251D 50%,
+    #0A1511 100%
+  ) !important;
+
+  border-bottom: 1px solid rgba(116, 166, 127, 0.18) !important;
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.015) !important;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* NAVIGATION LINKS */
+
+.sm-navbar a {
+  color: #C6D2C9 !important;
+  transition: color 0.3s ease;
+}
+
+.sm-navbar a:hover {
+  color: #69C995 !important;
+}
+
+/* LOGO */
+
+.sm-navbar .logo,
+.sm-navbar .sm-logo {
+  color: #F0F1E9 !important;
+}
+
+/* GET STARTED BUTTON */
+
+.sm-navbar button,
+.sm-navbar .sm-nav-btn {
+  background: linear-gradient(
+    110deg,
+    #176B45,
+    #26915D
+  ) !important;
+
+  color: #FFFFFF !important;
+  border: 1px solid rgba(125, 194, 145, 0.28) !important;
+
+  box-shadow: 0 5px 18px rgba(20, 100, 62, 0.20);
+
+  transition: all 0.3s ease;
+}
+
+.sm-navbar button:hover,
+.sm-navbar .sm-nav-btn:hover {
+  background: linear-gradient(
+    110deg,
+    #207B4E,
+    #319665
+  ) !important;
+
+  transform: translateY(-2px);
+}
+/* NAVBAR TEST */
+.sm-navbar {
+  background: #183D2D !important;
+  border: 3px solid red !important;
+}
+/* REMOVE ORANGE NAVBAR OUTLINE */
+
+.sm-navbar {
+  outline: none !important;
+  border: none !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22) !important;
+}
+
+.sm-navbar:focus,
+.sm-navbar:focus-visible,
+.sm-navbar:active {
+  outline: none !important;
+  border-color: transparent !important;
+}
+
+/* Remove unwanted decorative outlines */
+.sm-navbar::before,
+.sm-navbar::after {
+  outline: none !important;
+  border: none !important;
+}
+css
+/* PREMIUM NAVBAR TYPOGRAPHY & SPACING */
+
+.sm-navbar {
+  padding: 17px 5% !important;
+  background: linear-gradient(
+    110deg,
+    #080F0D,
+    #10251D,
+    #0A1511
+  ) !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(116,166,127,0.15) !important;
+  outline: none !important;
+}
+
+/* Navigation links */
+.sm-navbar a {
+  text-decoration: none !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.2px;
+  color: #C1CEC4 !important;
+  transition: all 0.25s ease;
+}
+
+.sm-navbar a:hover {
+  color: #70C995 !important;
+}
+
+/* Logo */
+.sm-navbar .logo,
+.sm-navbar .sm-logo {
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.6px;
+  color: #F0F2E9 !important;
+}
+
+/* Login */
+.sm-navbar a[href*="/login"] {
+  color: #DCE6DC !important;
+  font-weight: 600 !important;
+}
+
+/* Get Started */
+.sm-navbar a[href*="/register"] {
+  padding: 11px 21px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(110deg,#176B45,#26915D) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(125,194,145,0.25) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 5px 18px rgba(20,100,62,0.18);
+}
+
+.sm-navbar a[href*="/register"]:hover {
+  background: linear-gradient(110deg,#207B4E,#319665) !important;
+  transform: translateY(-2px);
+}
+css
+/* PREMIUM STUDYMATE LOGO */
+
+.sm-navbar a[href="/"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+}
+
+/* Logo icon */
+.sm-navbar a[href="/"] strong:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 43px;
+  height: 43px;
+
+  border-radius: 13px;
+
+  background: linear-gradient(
+    145deg,
+    #1B5639,
+    #10291F
+  );
+
+  border: 1px solid rgba(126, 194, 145, 0.30);
+
+  color: #D7C17F !important;
+  font-size: 23px !important;
+
+  box-shadow:
+    0 5px 18px rgba(26, 112, 70, 0.22),
+    inset 0 1px 0 rgba(255,255,255,0.10);
+}
+/* STUDYMATE PREMIUM LOGO ICON */
+.sm-logo-icon {
+  width: 46px !important;
+  height: 46px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    145deg,
+    #1B5639 0%,
+    #123B2A 55%,
+    #0B241A 100%
+  ) !important;
+
+  border: 1px solid rgba(105, 201, 149, 0.45);
+  border-radius: 14px;
+
+  font-size: 23px !important;
+  margin-right: 11px;
+
+  box-shadow:
+    0 0 18px rgba(75, 168, 121, 0.22),
+    inset 0 1px 4px rgba(255, 255, 255, 0.10);
+}
+
+/* LOGO TEXT */
+.sm-logo {
+  display: inline-flex;
+  align-items: center;
+  color: #F0EDE3 !important;
+  text-decoration: none;
+}
+
+.sm-logo strong {
+  color: #69C995 !important;
+}

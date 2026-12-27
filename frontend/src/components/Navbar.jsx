@@ -1,88 +1,39 @@
+
 import { Link } from 'react-router-dom'
+import '../Navbar.css'
 
 function Navbar() {
   return (
-    <nav className="navbar navbar-expand-lg studymate-navbar">
-      <div className="container">
+    <header className="sm-navbar">
+      <div className="sm-nav-container">
 
         {/* LOGO */}
-        <Link className="navbar-brand studymate-logo" to="/">
-          <span className="logo-icon">✦</span>
-          <span>StudyMate</span>
-          <span className="logo-ai">AI</span>
+        <Link to="/" className="sm-logo">
+         <span className="sm-logo-icon">🎓</span>
+          <span>StudyMate <strong>AI</strong></span>
         </Link>
 
-        {/* MOBILE MENU */}
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#mainNavbar"
-          aria-controls="mainNavbar"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
-
         {/* NAVIGATION */}
-        <div
-          className="collapse navbar-collapse"
-          id="mainNavbar"
-        >
-          <ul className="navbar-nav mx-auto">
+        <nav className="sm-nav-links">
+          <Link to="/" className="active">Home</Link>
+         
+          <Link to="/how-it-works">How It Works</Link>
+          <Link to="/about">About</Link>
+        </nav>
 
-            {/* HOME */}
-            <li className="nav-item">
-              <Link className="nav-link" to="/">
-                Home
-              </Link>
-            </li>
+        {/* BUTTONS */}
+        <div className="sm-nav-actions">
+          <Link to="/login" className="sm-login-btn">
+            Login
+          </Link>
 
-            {/* FEATURES */}
-            <li className="nav-item">
-              <Link className="nav-link" to="/features">
-                Features
-              </Link>
-            </li>
-
-            {/* HOW IT WORKS */}
-            <li className="nav-item">
-              <Link className="nav-link" to="/how-it-works">
-                How It Works
-              </Link>
-            </li>
-
-            {/* ABOUT */}
-            <li className="nav-item">
-              <Link className="nav-link" to="/about">
-                About
-              </Link>
-            </li>
-
-          </ul>
-
-          {/* RIGHT SIDE BUTTONS */}
-          <div className="navbar-buttons">
-
-            {/* LOGIN */}
-            <Link to="/login" className="login-link">
-              Login
-            </Link>
-
-            {/* GET STARTED */}
-            <Link
-              to="/register"
-              className="get-started-btn"
-            >
-              Get Started <span>→</span>
-            </Link>
-
-          </div>
+          <Link to="/register" className="sm-get-started">
+            Get Started <span>↗</span>
+          </Link>
         </div>
 
       </div>
-    </nav>
+    </header>
   )
 }
 

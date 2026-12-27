@@ -1,0 +1,130 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+
+  background:
+    radial-gradient(circle at 15% 20%, #1679ef, transparent 35%),
+    radial-gradient(circle at 85% 80%, #8738e9, transparent 35%),
+    linear-gradient(135deg, #071b70, #0754c8, #382080);
+  font-family: Arial, sans-serif;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 15px 50px #00000035;
+}
+
+.auth-logo {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: bold;
+  color: #174acb;
+  margin-bottom: 28px;
+}
+
+.auth-card h1 {
+  text-align: center;
+  color: #172554;
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 28px;
+  font-size: 14px;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-card form > label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.auth-card input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #dbe2ef;
+  border-radius: 9px;
+  margin-bottom: 19px;
+  outline: none;
+  font-size: 14px;
+}
+
+.auth-card input:focus {
+  border-color: #2865e8;
+  box-shadow: 0 0 0 3px #2865e820;
+}
+
+.auth-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #475569;
+}
+
+.auth-options a,
+.auth-bottom a {
+  color: #2865e8;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-button {
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(100deg, #1265e8, #7439df);
+  transition: 0.3s;
+}
+
+.auth-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px #2865e840;
+}
+
+.auth-bottom {
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+  margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+}
