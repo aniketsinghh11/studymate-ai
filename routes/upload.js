@@ -91,7 +91,7 @@ router.post(
         );
 
         await axios.post(
-          'http://127.0.0.1:8000/embed',
+                    `${process.env.AI_URL || 'http://127.0.0.1:8000'}/embed`,
           {
             chunks: chunksForEmbedding
           }
