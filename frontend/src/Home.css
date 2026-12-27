@@ -1,0 +1,770 @@
+css
+/* ==========================================
+   STUDYMATE AI - PREMIUM EMERALD HOMEPAGE
+   Theme: Obsidian | Forest Green | Emerald
+========================================== */
+
+.sm-home {
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: #080D12;
+}
+
+/* ==========================================
+   HERO BACKGROUND
+========================================== */
+
+.sm-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  padding: 85px 5%;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 10% 15%,
+      rgba(24, 105, 70, 0.20),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 90% 15%,
+      rgba(143, 112, 58, 0.08),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 75% 90%,
+      rgba(17, 91, 68, 0.17),
+      transparent 45%
+    ),
+    linear-gradient(
+      125deg,
+      #080D12 0%,
+      #0B1715 42%,
+      #10251D 75%,
+      #080F0D 100%
+    );
+}
+
+/* ==========================================
+   SUBTLE GRID
+========================================== */
+
+.sm-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(125, 170, 139, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(125, 170, 139, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 70px 70px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 95%
+  );
+}
+
+/* ==========================================
+   AMBIENT LIGHT
+========================================== */
+
+.sm-hero::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+
+  width: 480px;
+  height: 480px;
+  top: 12%;
+  left: 25%;
+
+  border-radius: 50%;
+  background: rgba(25, 112, 75, 0.13);
+  filter: blur(130px);
+
+  animation: emeraldGlow 10s ease-in-out infinite alternate;
+}
+
+@keyframes emeraldGlow {
+  from {
+    transform: translate(-20px, -10px) scale(0.9);
+    opacity: 0.55;
+  }
+
+  to {
+    transform: translate(45px, 30px) scale(1.12);
+    opacity: 0.9;
+  }
+}
+
+/* ==========================================
+   HERO CONTAINER
+========================================== */
+
+.sm-hero-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 65px;
+}
+
+/* ==========================================
+   LEFT CONTENT
+========================================== */
+
+.sm-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.sm-hero-content h1 {
+  color: #F2F0E8;
+  font-size: clamp(48px, 5.5vw, 76px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -2.5px;
+  margin: 0 0 25px;
+}
+
+.sm-hero-content h1 span {
+  background: linear-gradient(
+    100deg,
+    #56B982 0%,
+    #8CCB9C 48%,
+    #C5B078 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(
+    0 0 15px rgba(72, 151, 103, 0.12)
+  );
+}
+
+.sm-hero-content > p {
+  max-width: 550px;
+  color: #AEBBB2;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.9;
+  margin-bottom: 35px;
+}
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.sm-hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* PRIMARY BUTTON */
+
+.sm-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px 29px;
+  border-radius: 12px;
+
+  color: #F5F8F3;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+
+  background: linear-gradient(
+    110deg,
+    #17633F,
+    #238052
+  );
+
+  border: 1px solid rgba(125, 194, 145, 0.30);
+
+  box-shadow:
+    0 8px 25px rgba(17, 82, 53, 0.25),
+    inset 0 1px 0 rgba(255,255,255,0.10);
+
+  transition: all 0.3s ease;
+}
+
+.sm-primary-btn:hover {
+  transform: translateY(-3px);
+
+  background: linear-gradient(
+    110deg,
+    #207B4E,
+    #319665
+  );
+
+  box-shadow:
+    0 13px 32px rgba(28, 112, 72, 0.32);
+}
+
+/* SECONDARY BUTTON */
+
+.sm-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 27px;
+  border-radius: 12px;
+
+  color: #D4DDD5;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+
+  background: rgba(17, 35, 28, 0.72);
+  border: 1px solid rgba(137, 166, 143, 0.22);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition: all 0.3s ease;
+}
+
+.sm-secondary-btn:hover {
+  color: #E7D5A5;
+  border-color: rgba(190, 157, 87, 0.45);
+  background: rgba(54, 60, 40, 0.35);
+  transform: translateY(-3px);
+}
+
+/* ==========================================
+   FLOATING STUDY ICONS
+========================================== */
+
+.sm-illustration {
+  position: relative;
+  height: 115px;
+  margin-top: 30px;
+}
+
+.sm-icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  border-radius: 15px;
+  font-size: 23px;
+
+  background: rgba(19, 48, 36, 0.78);
+  border: 1px solid rgba(117, 158, 116, 0.22);
+
+  backdrop-filter: blur(12px);
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.sm-icon.brain {
+  left: 5%;
+  top: 8px;
+  animation: floatOne 4s ease-in-out infinite;
+}
+
+.sm-icon.cap {
+  left: 24%;
+  top: 45px;
+  animation: floatTwo 5s ease-in-out infinite;
+}
+
+.sm-icon.notes {
+  left: 45%;
+  top: 5px;
+  animation: floatOne 4.5s ease-in-out infinite;
+}
+
+.sm-icon.book-icon {
+  left: 67%;
+  top: 43px;
+  animation: floatTwo 5.5s ease-in-out infinite;
+}
+
+.sm-icon.sparkle {
+  left: 88%;
+  top: 8px;
+  color: #C8B36F;
+  font-size: 35px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.sm-open-book {
+  display: none;
+}
+
+@keyframes floatOne {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes floatTwo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ==========================================
+   RIGHT SIDE - PREMIUM DARK CARD
+========================================== */
+
+.sm-hero-side {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 40px 35px;
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(17, 39, 31, 0.96) 0%,
+      rgba(12, 29, 24, 0.98) 55%,
+      rgba(9, 20, 18, 0.99) 100%
+    );
+
+  border: 1px solid rgba(125, 165, 133, 0.19);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 24px 65px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(190, 215, 187, 0.07),
+    0 0 35px rgba(25, 91, 59, 0.07);
+
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.sm-hero-side:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 30px 75px rgba(0, 0, 0, 0.40),
+    0 0 35px rgba(40, 120, 76, 0.12);
+}
+
+/* ==========================================
+   CARD HEADING
+========================================== */
+
+.sm-side-heading {
+  margin-bottom: 28px;
+}
+
+.sm-side-heading > span {
+  display: inline-block;
+
+  color: #BDA66D;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  margin-bottom: 15px;
+}
+
+.sm-side-heading h2 {
+  color: #EAECE4;
+  font-size: clamp(24px, 2.2vw, 29px);
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+/* ==========================================
+   CARD ITEMS
+========================================== */
+
+.sm-side-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+
+  padding: 21px 0;
+
+  border-top: 1px solid rgba(139, 163, 127, 0.13);
+}
+
+/* NUMBER BOX */
+
+.sm-side-number {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 12px;
+
+  color: #B9D1B6;
+  font-size: 13px;
+  font-weight: 700;
+
+  background: linear-gradient(
+    135deg,
+    rgba(33, 105, 69, 0.30),
+    rgba(101, 84, 42, 0.13)
+  );
+
+  border: 1px solid rgba(135, 164, 112, 0.22);
+}
+
+.sm-side-item h3 {
+  color: #E3E9E0;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 7px;
+}
+
+.sm-side-item p {
+  color: #A5B2A8;
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 0;
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 950px) {
+  .sm-hero {
+    padding: 75px 5%;
+  }
+
+  .sm-hero-container {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .sm-hero-content {
+    max-width: 700px;
+    margin: auto;
+    width: 100%;
+  }
+
+  .sm-hero-side {
+    max-width: 650px;
+    margin: auto;
+  }
+
+  .sm-hero-content h1 {
+    font-size: 60px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+  .sm-hero {
+    min-height: auto;
+    padding: 65px 6%;
+  }
+
+  .sm-hero-container {
+    gap: 42px;
+  }
+
+  .sm-hero-content h1 {
+    font-size: 45px;
+    letter-spacing: -1.5px;
+  }
+
+  .sm-hero-content > p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .sm-hero-buttons {
+    gap: 12px;
+  }
+
+  .sm-primary-btn,
+  .sm-secondary-btn {
+    padding: 14px 18px;
+    font-size: 13px;
+  }
+
+  .sm-hero-side {
+    padding: 30px 24px;
+    border-radius: 20px;
+  }
+
+  .sm-side-heading h2 {
+    font-size: 24px;
+  }
+
+  .sm-side-item h3 {
+    font-size: 14px;
+  }
+
+  .sm-side-item p {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .sm-hero-content h1 {
+    font-size: 38px;
+  }
+
+  .sm-hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sm-primary-btn,
+  .sm-secondary-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sm-hero-side {
+    padding: 25px 19px;
+  }
+
+  .sm-side-heading h2 {
+    font-size: 22px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-hero::after,
+  .sm-icon,
+  .sm-icon.sparkle {
+    animation: none;
+  }
+
+  .sm-primary-btn,
+  .sm-secondary-btn,
+  .sm-hero-side {
+    transition: none;
+  }
+}
+/* ==========================================
+   STUDYMATE AI - FINAL PREMIUM OVERRIDES
+========================================== */
+
+/* Main hero background */
+.sm-hero {
+  background:
+    radial-gradient(ellipse at 12% 15%,
+      rgba(24, 115, 75, 0.24), transparent 42%),
+    radial-gradient(ellipse at 85% 85%,
+      rgba(25, 82, 62, 0.18), transparent 45%),
+    linear-gradient(135deg,
+      #080D12 0%,
+      #0B1916 48%,
+      #10271E 100%) !important;
+}
+
+/* Premium glass card */
+.sm-hero-side {
+  background: linear-gradient(
+    145deg,
+    #142A22 0%,
+    #10231D 55%,
+    #0B1915 100%
+  ) !important;
+
+  border: 1px solid rgba(125, 190, 145, 0.22) !important;
+
+  box-shadow:
+    0 25px 65px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255,255,255,0.06) !important;
+}
+
+/* Main heading */
+.sm-hero-content h1 {
+  color: #F2F0E8 !important;
+  font-weight: 750 !important;
+  letter-spacing: -2px !important;
+  line-height: 1.16 !important;
+}
+
+.sm-hero-content h1 span {
+  background: linear-gradient(
+    90deg,
+    #59C58A,
+    #A5D5A5,
+    #D0B878
+  ) !important;
+
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+
+/* Description */
+.sm-hero-content > p {
+  color: #B0BDB4 !important;
+}
+
+/* Card heading */
+.sm-side-heading h2 {
+  color: #F0F1E9 !important;
+  font-weight: 650 !important;
+}
+
+/* Card text */
+.sm-side-item h3 {
+  color: #E4EDE5 !important;
+}
+
+.sm-side-item p {
+  color: #A6B5AA !important;
+}
+
+/* Primary button */
+.sm-primary-btn {
+  background: linear-gradient(
+    110deg,
+    #176B45,
+    #26915D
+  ) !important;
+  color: #FFFFFF !important;
+}
+
+/* Secondary button */
+.sm-secondary-btn {
+  background: rgba(17, 39, 30, 0.85) !important;
+  color: #E0E8DF !important;
+}
+/* REMOVE WHITE LINE ABOVE FOOTER */
+
+.sm-home {
+  border-bottom: none !important;
+}
+
+.sm-home section:last-of-type {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+footer {
+  border-top: none !important;
+  box-shadow: none !important;
+  background-color: #080F0D !important;
+}
+/* TEMPORARY WHITE LINE DEBUG */
+
+.sm-home hr,
+.sm-home section::before,
+.sm-home section::after,
+footer::before,
+footer::after {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.sm-home hr {
+  display: none !important;
+}
+/* FIX WHITE GAP ABOVE FOOTER */
+
+.sm-home {
+  background: #080D12 !important;
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.sm-home > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Match footer background */
+footer {
+  background: #080F0D !important;
+  margin-top: 0 !important;
+}
+/* FORCE REMOVE HERO BUTTON GLOW */
+
+a[href="/register"],
+a[href="/register"]:hover,
+a[href="/register"]:focus,
+a[href="/register"]:active {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+  outline: none !important;
+}
+
+/* Remove animated pseudo-elements */
+a[href="/register"]::before,
+a[href="/register"]::after {
+  content: none !important;
+  display: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+/* Remove glow from button contents */
+a[href="/register"] * {
+  text-shadow: none !important;
+  filter: none !important;
+}

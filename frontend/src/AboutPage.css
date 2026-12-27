@@ -1,0 +1,363 @@
+
+/* =========================================
+   STUDYMATE AI - ABOUT PAGE
+   OBSIDIAN + EMERALD GREEN THEME
+========================================= */
+
+.about-page {
+  min-height: 100vh;
+  background: #070910;
+  color: #F1F3FA;
+  overflow-x: hidden;
+  font-family: Inter, sans-serif;
+}
+
+.about-container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.about-hero {
+  position: relative;
+  text-align: center;
+  padding: 110px 20px 105px;
+  background:
+    radial-gradient(
+      ellipse at 75% 0%,
+      rgba(52, 145, 99, 0.20),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 15% 60%,
+      rgba(25, 105, 75, 0.13),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #070910,
+      #0A110F,
+      #080D0B
+    );
+}
+
+.about-badge {
+  display: inline-block;
+  padding: 10px 19px;
+  border-radius: 30px;
+  background: rgba(52, 145, 99, 0.14);
+  border: 1px solid rgba(83, 170, 125, 0.30);
+  color: #8FE0B2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.about-hero h1 {
+  max-width: 850px;
+  margin: 30px auto 22px;
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -2px;
+  color: #FFFFFF;
+}
+
+.about-hero h1 span {
+  display: block;
+  color: #65D69A;
+}
+
+.about-hero p {
+  max-width: 720px;
+  margin: auto;
+  color: #AABDB1;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   PURPOSE SECTION
+========================================= */
+
+.about-purpose {
+  padding: 110px 0;
+  background:
+    radial-gradient(
+      ellipse at 10% 50%,
+      rgba(52, 145, 99, 0.12),
+      transparent 45%
+    ),
+    #070910;
+}
+
+/* PURPOSE TWO COLUMN LAYOUT */
+
+.purpose-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75px;
+  align-items: center;
+  margin-bottom: 75px;
+}
+
+/* LEFT HEADING */
+
+.purpose-heading {
+  max-width: 500px;
+}
+
+.section-label {
+  display: inline-block;
+  color: #65D69A;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.purpose-heading h2 {
+  font-size: clamp(38px, 4.5vw, 58px);
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.purpose-heading h2 span {
+  display: block;
+  color: #65D69A;
+}
+
+/* RIGHT DESCRIPTION */
+
+.purpose-description {
+  padding-left: 30px;
+  border-left: 1px solid rgba(83, 190, 130, 0.35);
+}
+
+.purpose-main-text {
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.6;
+  color: #E5F3E9;
+  margin-bottom: 20px;
+}
+
+.purpose-description p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #AABDB1;
+  margin-bottom: 16px;
+}
+
+/* PURPOSE HIGHLIGHT */
+
+.purpose-highlight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding: 16px 18px;
+  background: rgba(52, 145, 99, 0.10);
+  border: 1px solid rgba(83, 170, 125, 0.20);
+  border-radius: 12px;
+  color: #8FE0B2;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.purpose-highlight-icon {
+  color: #65D69A;
+  font-size: 18px;
+}
+
+/* =========================================
+   FEATURE GRID
+========================================= */
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+/* FEATURE CARDS */
+
+.about-feature-card {
+  padding: 38px 34px;
+  min-height: 250px;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(24, 42, 33, 0.95),
+    rgba(11, 20, 16, 0.98)
+  );
+  border: 1px solid rgba(83, 170, 125, 0.20);
+  transition: all 0.3s ease;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(83, 190, 130, 0.55);
+  box-shadow: 0 15px 40px rgba(35, 120, 75, 0.15);
+  background: linear-gradient(
+    145deg,
+    #192F25,
+    #101E18
+  );
+}
+
+/* FEATURE ICON */
+
+.about-feature-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(52, 145, 99, 0.17);
+  font-size: 29px;
+  margin-bottom: 25px;
+}
+
+.about-feature-card h3 {
+  color: #F3F8F4;
+  font-size: 21px;
+  font-weight: 750;
+  margin-bottom: 15px;
+}
+
+.about-feature-card p {
+  color: #AABDB1;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* =========================================
+   BOTTOM SECTION
+========================================= */
+
+.about-bottom {
+  padding: 75px 20px;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(52, 145, 99, 0.15),
+      transparent 65%
+    ),
+    #080D0B;
+  border-top: 1px solid rgba(83, 170, 125, 0.12);
+}
+
+.about-bottom h2 {
+  max-width: 800px;
+  margin: 0 auto 18px;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.3;
+}
+
+.about-bottom h2 span {
+  color: #65D69A;
+}
+
+.about-bottom p {
+  color: #AABDB1;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.about-page .navbar {
+  background: #080D0B !important;
+}
+
+.about-page .navbar-brand {
+  color: #FFFFFF !important;
+}
+
+.about-page .navbar .nav-link {
+  color: #D9E2DC !important;
+}
+
+.about-page .navbar .nav-link:hover {
+  color: #65D69A !important;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+  .about-hero {
+    padding: 80px 20px;
+  }
+
+  .about-hero h1 {
+    font-size: 44px;
+    letter-spacing: -1px;
+  }
+
+  .about-purpose {
+    padding: 75px 0;
+  }
+
+  .purpose-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    margin-bottom: 50px;
+  }
+
+  .purpose-description {
+    padding-left: 20px;
+  }
+
+  .purpose-heading h2 {
+    font-size: 40px;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+
+  .about-feature-card {
+    padding: 30px 25px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .about-hero h1 {
+    font-size: 36px;
+  }
+
+  .about-hero p {
+    font-size: 14px;
+  }
+
+  .purpose-heading h2 {
+    font-size: 34px;
+  }
+
+  .purpose-main-text {
+    font-size: 18px;
+  }
+
+  .purpose-description p {
+    font-size: 14px;
+  }
+
+}

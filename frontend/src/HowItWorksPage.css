@@ -1,0 +1,235 @@
+/* =========================================
+   STUDYMATE AI - HOW IT WORKS
+   OBSIDIAN + EMERALD + ANTIQUE GOLD
+========================================= */
+
+.how-it-works-page {
+  background: #070910;
+  color: #F1F3FA;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* HERO SECTION */
+
+.how-it-works-page .inner-hero {
+  background:
+    radial-gradient(ellipse at 75% 0%, rgba(52, 145, 99, 0.20), transparent 38%),
+    radial-gradient(ellipse at 10% 35%, rgba(25, 105, 75, 0.14), transparent 40%),
+    linear-gradient(135deg, #070910 0%, #0A110F 50%, #080D0B 100%);
+  padding: 100px 20px 95px;
+  position: relative;
+}
+
+.how-it-works-page .inner-hero .container {
+  max-width: 900px;
+}
+
+/* BADGE */
+
+.how-it-works-page .hero-badge {
+  display: inline-block;
+  background: rgba(52, 145, 99, 0.15);
+  color: #8FE0B2;
+  border: 1px solid rgba(83, 170, 125, 0.28);
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+}
+
+/* HEADING */
+
+.how-it-works-page .inner-hero h1 {
+  font-size: clamp(42px, 5vw, 66px);
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -1.8px;
+  color: #FFFFFF;
+  margin: 28px 0 22px;
+}
+
+.how-it-works-page .inner-hero h1 span {
+  color: #65D69A;
+}
+
+/* DESCRIPTION */
+
+.how-it-works-page .inner-hero p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #B7C9BE;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* STEPS BACKGROUND */
+
+.how-it-works-page .how-it-works-section {
+  background: #070910;
+  padding: 85px 0;
+}
+
+/* STEP CARDS */
+
+.how-it-works-page .step-card {
+  height: 100%;
+  padding: 32px 26px;
+  background: linear-gradient(
+    145deg,
+    rgba(20, 27, 44, 0.94),
+    rgba(11, 15, 27, 0.97)
+  );
+  border: 1px solid rgba(120, 139, 190, 0.17);
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.how-it-works-page .step-card:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(145deg, #192B26, #101A17);
+  border-color: rgba(83, 190, 130, 0.55);
+  box-shadow: 0 15px 40px rgba(35, 120, 75, 0.15);
+}
+
+/* STEP NUMBER */
+
+.how-it-works-page .step-number {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(52, 145, 99, 0.18);
+  color: #80DDA8;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+/* ICON */
+
+.how-it-works-page .step-icon {
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+/* CARD HEADING */
+
+.how-it-works-page .step-card h3 {
+  color: #F3F5FF;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* CARD TEXT */
+
+.how-it-works-page .step-card p {
+  color: #AAB8B0;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+/* NAVBAR */
+
+.how-it-works-page .navbar {
+  background: #080D0B !important;
+}
+
+.how-it-works-page .navbar-brand {
+  color: #FFFFFF !important;
+}
+
+.how-it-works-page .navbar .nav-link {
+  color: #D9E2DC !important;
+}
+
+.how-it-works-page .navbar .nav-link:hover {
+  color: #65D69A !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+  .how-it-works-page .how-it-works-section {
+    padding: 65px 20px;
+  }
+
+  .how-it-works-page .step-card {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .how-it-works-page .inner-hero {
+    padding: 75px 20px;
+  }
+
+  .how-it-works-page .inner-hero h1 {
+    font-size: 44px;
+  }
+
+  .how-it-works-page .inner-hero p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .how-it-works-page .inner-hero h1 {
+    font-size: 36px;
+  }
+
+  .how-it-works-page .step-card {
+    padding: 25px;
+  }
+}
+/* HOW IT WORKS - STEP CARDS */
+
+.how-it-works-page .step-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(20, 35, 29, 0.96),
+      rgba(10, 19, 16, 0.98)
+    );
+  border: 1px solid rgba(75, 160, 110, 0.20);
+  border-radius: 20px;
+  padding: 32px 26px;
+  transition: all 0.3s ease;
+}
+
+.how-it-works-page .step-card:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(145deg, #192F25, #101E18);
+  border-color: rgba(83, 190, 130, 0.55);
+  box-shadow: 0 15px 40px rgba(35, 120, 75, 0.16);
+}
+
+/* STEP NUMBER */
+
+.how-it-works-page .step-number {
+  background: rgba(52, 145, 99, 0.18);
+  color: #80DDA8;
+}
+
+/* ICON */
+
+.how-it-works-page .step-icon {
+  filter: drop-shadow(0 0 8px rgba(80, 200, 130, 0.15));
+}
+
+/* CARD HEADING */
+
+.how-it-works-page .step-card h3 {
+  color: #F3F8F4;
+}
+
+/* CARD DESCRIPTION */
+
+.how-it-works-page .step-card p {
+  color: #AABDB1;
+}
