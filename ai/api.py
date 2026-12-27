@@ -3,13 +3,17 @@ load_dotenv()
 from fastapi import FastAPI
 from pydantic import BaseModel
 from ai.rag_pipeline import answer_question
-
+import os
 app = FastAPI()
 from fastapi.middleware.cors import CORSMiddleware
 
+allowed_origins = os.getenv(
+    "ALLOWED_ORIGINS", "http://localhost:5173"
+).split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=allowed_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
