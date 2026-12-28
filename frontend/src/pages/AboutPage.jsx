@@ -1,116 +1,142 @@
+
 import '../AboutPage.css'
 import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
 
-function AboutPage() {
+function About() {
   return (
-    <>
+    <div className="about-page">
+
       <Navbar />
 
-      <main className="about-page">
+      {/* HERO SECTION */}
+      <section className="about-hero">
+        <div className="about-container">
 
-        {/* ABOUT HERO */}
-        <section className="inner-hero">
-          <div className="container text-center">
+          <span className="about-badge">
+            ✦ ABOUT STUDYMATE AI
+          </span>
 
-            <span className="hero-badge">
-              ✦ About StudyMate AI
-            </span>
+          <h1>
+            Making Learning
+            <span> Smarter for Everyone.</span>
+          </h1>
 
-            <h1>
-              Making Learning
-              <br />
-              <span>Smarter for Everyone.</span>
-            </h1>
+          <p>
+            We believe every student deserves a simpler way to
+            understand their study materials. StudyMate AI brings
+            your notes and AI assistance together in one learning
+            platform.
+          </p>
 
-            <p>
-              We believe every student deserves a simpler way
-              to understand their study materials.
-              StudyMate AI brings your notes and AI assistance
-              together in one learning platform.
-            </p>
+        </div>
+      </section>
 
-          </div>
-        </section>
+      {/* PURPOSE SECTION */}
+      <section className="about-purpose">
+        <div className="about-container">
 
-        {/* ABOUT CONTENT */}
-        <section className="about-content-section">
-          <div className="container">
+          <div className="purpose-layout">
 
-            {/* PURPOSE HEADING */}
-            <div className="about-purpose-heading">
+            {/* LEFT SIDE */}
+            <div className="purpose-heading">
 
-              <span className="section-badge">
-                Our Purpose
+              <span className="section-label">
+                ✦ OUR PURPOSE
               </span>
 
               <h2>
-                Learn with
-                <span> Confidence.</span>
+                Learn Better.
+                <span> Understand Deeper.</span>
               </h2>
 
-              <p>
-                StudyMate AI is an AI-powered study assistant designed
-                to help students learn more effectively using their own
+            </div>
+
+            {/* RIGHT SIDE */}
+            <div className="purpose-description">
+
+              <p className="purpose-main-text">
+                A smarter way to learn, powered by your own
                 study materials.
               </p>
 
               <p>
-                Upload your notes, ask questions about your documents,
-                and get answers grounded in the materials you provide.
+                StudyMate AI brings your notes and intelligent AI
+                assistance together in one place. Upload your
+                documents, ask questions, and discover clear
+                answers that help you understand what you study.
               </p>
 
-            </div>
+              <div className="purpose-highlight">
+                <span className="purpose-highlight-icon">✦</span>
 
-            {/* PURPOSE CARDS */}
-            <div className="row g-4 about-purpose-cards">
-
-              {/* CARD 1 */}
-              <div className="col-md-6">
-                <div className="about-highlight-card">
-
-                  <div className="about-highlight-icon">
-                    📚
-                  </div>
-
-                  <h3>Built Around Your Notes</h3>
-
-                  <p>
-                    Your study materials are at the center of your
-                    learning experience.
-                  </p>
-
-                </div>
-              </div>
-
-              {/* CARD 2 */}
-              <div className="col-md-6">
-                <div className="about-highlight-card">
-
-                  <div className="about-highlight-icon">
-                    🤖
-                  </div>
-
-                  <h3>AI-Assisted Learning</h3>
-
-                  <p>
-                    Ask questions and explore concepts using your
-                    uploaded study documents.
-                  </p>
-
-                </div>
+                <span>
+                  Your learning. Your materials. Your understanding.
+                </span>
               </div>
 
             </div>
 
           </div>
-        </section>
 
-      </main>
+          {/* FEATURE CARDS */}
+          <div className="about-features">
 
-      <Footer />
-    </>
+            <div className="about-feature-card">
+
+              <div className="about-feature-icon">
+                📚
+              </div>
+
+              <h3>Built Around Your Notes</h3>
+
+              <p>
+                Your documents are your learning foundation.
+                StudyMate AI keeps your study materials at the
+                center of every interaction.
+              </p>
+
+            </div>
+
+            <div className="about-feature-card">
+
+              <div className="about-feature-icon">
+                🤖
+              </div>
+
+              <h3>AI That Helps You Learn</h3>
+
+              <p>
+                Get clear explanations, understand difficult
+                concepts, and find relevant answers directly
+                from your uploaded study materials.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* FOOTER MESSAGE */}
+      <section className="about-bottom">
+        <div className="about-container">
+
+          <h2>
+            Your Notes. Your Questions.
+            <span> Smarter Learning.</span>
+          </h2>
+
+          <p>
+            Start learning with your own materials and make
+            every study session more meaningful.
+          </p>
+
+        </div>
+      </section>
+
+    </div>
   )
 }
 
-export default AboutPage
+export default About

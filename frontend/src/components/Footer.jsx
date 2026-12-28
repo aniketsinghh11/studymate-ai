@@ -1,69 +1,72 @@
 
-import '../Footer.css'
+import { Link } from "react-router-dom";
+import "../Footer.css";
 
 function Footer() {
   return (
-    <footer className="studymate-footer">
-      <div className="container">
+    <footer className="site-footer">
+      <div className="footer-container">
 
-        <div className="row g-4">
+        <div className="footer-main">
 
           {/* Brand */}
-          <div className="col-lg-4 col-md-6">
-            <a href="/" className="footer-logo">
-              <span>🎓</span>
-              StudyMate <strong>AI</strong>
-            </a>
+          <div className="footer-brand">
+            <Link to="/" className="footer-logo">
+              <span className="footer-logo-icon">🎓</span>
+              <span>StudyMate<span> AI</span></span>
+            </Link>
 
             <p className="footer-description">
-              Your personal AI study assistant to understand
-              your notes, ask questions and learn smarter.
+              Your personal AI study assistant to understand your
+              notes, ask questions and learn smarter.
             </p>
+
+            <div className="footer-status">
+              <span className="footer-status-dot"></span>
+              Intelligent Learning Platform
+            </div>
           </div>
 
           {/* Product */}
-          <div className="col-6 col-lg-2 col-md-6">
-            <h4>Product</h4>
-            <ul>
-              <li><a href="#features">Features</a></li>
-              <li><a href="#how-it-works">How It Works</a></li>
-              <li><a href="/dashboard">Dashboard</a></li>
-              <li><a href="/ask-ai">Ask AI</a></li>
-            </ul>
+          <div className="footer-column">
+            <h3>Product</h3>
+            <Link to="/how-it-works">How It Works</Link>
+            <Link to="/dashboard">Dashboard</Link>
+            <Link to="/ask-ai">Ask AI</Link>
           </div>
 
           {/* Resources */}
-          <div className="col-6 col-lg-3 col-md-6">
-            <h4>Resources</h4>
-            <ul>
-              <li><a href="/notes">My Notes</a></li>
-              <li><a href="/progress">Progress</a></li>
-              <li><a href="/history">History</a></li>
-              <li><a href="/about">About</a></li>
-            </ul>
+          <div className="footer-column">
+            <h3>Resources</h3>
+            <Link to="/notes">My Notes</Link>
+            <Link to="/progress">Progress</Link>
+            <Link to="/history">History</Link>
+            <Link to="/about">About Us</Link>
           </div>
 
           {/* Account */}
-          <div className="col-6 col-lg-3 col-md-6">
-            <h4>Account</h4>
-            <ul>
-              <li><a href="/login">Login</a></li>
-              <li><a href="/register">Register</a></li>
-              <li><a href="/dashboard">Dashboard</a></li>
-            </ul>
+          <div className="footer-column">
+            <h3>Account</h3>
+            <Link to="/login">Login</Link>
+            <Link to="/register">Create Account</Link>
+            <Link to="/dashboard">My Dashboard</Link>
           </div>
 
         </div>
 
-        {/* Bottom Footer */}
+        <div className="footer-divider"></div>
+
         <div className="footer-bottom">
           <p>© 2026 StudyMate AI. All rights reserved.</p>
-          <p>Built with ❤️ for smarter learning.</p>
+
+          <p className="footer-made">
+            Built with <span>♥</span> for smarter learning.
+          </p>
         </div>
 
       </div>
     </footer>
-  )
+  );
 }
 
-export default Footer
+export default Footer;

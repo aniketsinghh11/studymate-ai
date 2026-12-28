@@ -36,9 +36,7 @@ function Home() {
                   Start Learning Free →
                 </Link>
 
-                <Link to="/features" className="sm-secondary-btn">
-                  Explore Features
-                </Link>
+               
 
               </div>
 

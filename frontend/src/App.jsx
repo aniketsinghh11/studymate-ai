@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 // Public Pages
@@ -5,7 +6,7 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
 
-// New Pages
+// Other Pages
 import FeaturesPage from './pages/FeaturesPage'
 import HowItWorksPage from './pages/HowItWorksPage'
 import AboutPage from './pages/AboutPage'
@@ -16,8 +17,8 @@ import Notes from './pages/Notes'
 import AskAI from './pages/AskAI'
 import Progress from './pages/Progress'
 import History from './pages/History'
-import ProtectedRoute from './ProtectedRoute'
 
+import ProtectedRoute from './ProtectedRoute'
 
 function App() {
   return (
@@ -29,7 +30,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        {/* New Separate Pages */}
+        {/* Other Pages */}
         <Route path="/features" element={<FeaturesPage />} />
         <Route path="/how-it-works" element={<HowItWorksPage />} />
         <Route path="/about" element={<AboutPage />} />
@@ -80,13 +81,6 @@ function App() {
           }
         />
 
-        <Route path="/notes" element={<ProtectedRoute><Notes /></ProtectedRoute>} />
-        
-        <Route path="/ask-ai" element={<ProtectedRoute><AskAI /></ProtectedRoute>} />
-        
-        <Route path="/progress" element={<ProtectedRoute><Progress /></ProtectedRoute>} />
-        
-        <Route path="/history" element={<ProtectedRoute><History /></ProtectedRoute>} />
       </Routes>
     </BrowserRouter>
   )

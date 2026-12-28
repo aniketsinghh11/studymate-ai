@@ -740,3 +740,31 @@ footer {
   background: #080F0D !important;
   margin-top: 0 !important;
 }
+/* FORCE REMOVE HERO BUTTON GLOW */
+
+a[href="/register"],
+a[href="/register"]:hover,
+a[href="/register"]:focus,
+a[href="/register"]:active {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+  outline: none !important;
+}
+
+/* Remove animated pseudo-elements */
+a[href="/register"]::before,
+a[href="/register"]::after {
+  content: none !important;
+  display: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+
+/* Remove glow from button contents */
+a[href="/register"] * {
+  text-shadow: none !important;
+  filter: none !important;
+}

@@ -1,126 +1,34 @@
+
 import { useState } from 'react'
-import { uploadPDF } from '../api'
-
+import { uploadPDF, deletePDF } from '../api'
 import DashboardSidebar from '../components/DashboardSidebar'
-
+import '../Notes.css'
 
 function Notes() {
-
-  const userEmail =
-    localStorage.getItem('studymateEmail') || 'guest'
-
-  const fileStorageKey =
-    `studymateFiles_${userEmail}`
-
-
-  /* ==========================================
-     UPLOADED FILES
-  ========================================== */
+  const userEmail = localStorage.getItem('studymateEmail') || 'guest'
+  const fileStorageKey = `studymateFiles_${userEmail}`
 
   const [uploadedFiles, setUploadedFiles] = useState(() => {
-
-    const savedFiles =
-      localStorage.getItem(fileStorageKey)
-
-    if (!savedFiles) {
-      return []
-    }
+    const savedFiles = localStorage.getItem(fileStorageKey)
 
     try {
-
-      return JSON.parse(savedFiles)
-
-    } catch (error) {
-
+      return savedFiles ? JSON.parse(savedFiles) : []
+    } catch {
       localStorage.removeItem(fileStorageKey)
-
       return []
-
     }
-
   })
 
-
-  /* ==========================================
-     SEARCH
-  ========================================== */
-
   const [searchTerm, setSearchTerm] = useState('')
+  const [isUploading, setIsUploading] = useState(false)
 
+ const [notes, setNotes] = useState([])
 
-  /* ==========================================
-     DEFAULT NOTES
-  ========================================== */
+  // UPLOAD PDF
+  const handleFileChange = async (event) => {
+    const file = event.target.files[0]
 
-  const [notes, setNotes] = useState([
-
-    {
-      id: 1,
-
-      name: 'Data Structures',
-
-      description:
-        'Searching, Sorting, Linked List and Trees',
-
-      pages: '42 pages',
-
-      updated: 'Updated today',
-
-      icon: '📕',
-
-      color: 'purple'
-    },
-
-    {
-      id: 2,
-
-      name: 'Java Programming',
-
-      description:
-        'OOP, Classes, Objects and Polymorphism',
-
-      pages: '35 pages',
-
-      updated: 'Updated yesterday',
-
-      icon: '📘',
-
-      color: 'blue'
-    },
-
-    {
-      id: 3,
-
-      name: 'Software Engineering',
-
-      description:
-        'Software process models and requirements',
-
-      pages: '28 pages',
-
-      updated: 'Updated 2 days ago',
-
-      icon: '📙',
-
-      color: 'orange'
-    }
-
-  ])
-
-
-  /* ==========================================
-     UPLOAD PDF
-  ========================================== */
-
-const handleFileChange = async (event) => {
-  
-
-const file =
-      event.target.files[0]
-
-    if (!file) {
-      return
-    }
+    if (!file) return
 
     if (
       file.type !== 'application/pdf' &&
@@ -130,6 +38,8 @@ const file =
       event.target.value = ''
       return
     }
+
+    setIsUploading(true)
 
     try {
       const result = await uploadPDF(file)
@@ -148,657 +58,334 @@ const file =
       const updatedFiles = [...uploadedFiles, fileData]
 
       setUploadedFiles(updatedFiles)
+      localStorage.setItem(fileStorageKey, JSON.stringify(updatedFiles))
 
-      localStorage.setItem(
-        fileStorageKey,
-        JSON.stringify(updatedFiles)
-      )
+      window.dispatchEvent(new Event('studymateFilesChanged'))
 
-      window.dispatchEvent(
-        new Event('studymateFilesChanged')
-      )
-    } catch (err) {
-      alert(err.message)
+      alert('PDF uploaded successfully!')
+    } catch (error) {
+      alert(error.message || 'Upload failed')
+    } finally {
+      setIsUploading(false)
+      event.target.value = ''
+    }
+  }
+
+  // DELETE DEFAULT NOTE
+const deleteNote = (id) => {
+  setNotes(previousNotes =>
+    previousNotes.filter(note => note.id !== id)
+  )
+}
+  // DELETE UPLOADED PDF
+  const deleteUploadedFile = async (id) => {
+    const file = uploadedFiles.find(item => item.id === id)
+
+    if (!file) return
+
+    if (!file.documentId) {
+      alert('Document ID missing. This file cannot be deleted from the server.')
+      return
     }
 
-    event.target.value = ''
-  }
-
-
-
-  /* ==========================================
-     DELETE DEFAULT NOTE
-  ========================================== */
-
-  const deleteNote = (id) => {
-
-    setNotes(
-      (previousNotes) =>
-
-        previousNotes.filter(
-          (note) =>
-            note.id !== id
-        )
-
+    const confirmDelete = window.confirm(
+      `Are you sure you want to delete ${file.name}?`
     )
 
-  }
-
-
-  /* ==========================================
-     DELETE UPLOADED PDF
-  ========================================== */
-
-  const deleteUploadedFile = (id) => {
-
-    const updatedFiles =
-
-      uploadedFiles.filter(
-        (file) =>
-          file.id !== id
-      )
-
-
-    setUploadedFiles(
-      updatedFiles
-    )
-
-
-    localStorage.setItem(
-
-      fileStorageKey,
-
-      JSON.stringify(
-        updatedFiles
-      )
-
-    )
-
-
-    window.dispatchEvent(
-
-      new Event(
-        'studymateFilesChanged'
-      )
-
-    )
-
-  }
-
-
-  /* ==========================================
-     SEARCH FILTER
-  ========================================== */
-
-  const filteredNotes =
-
-    notes.filter(
-      (note) =>
-
-        note.name
-          .toLowerCase()
-          .includes(
-            searchTerm.toLowerCase()
-          )
-
-    )
-
-
-  const filteredUploadedFiles =
-
-    uploadedFiles.filter(
-      (file) =>
-
-        file.name
-          .toLowerCase()
-          .includes(
-            searchTerm.toLowerCase()
-          )
-
-    )
-
-
-  const totalMaterials =
-
-    filteredNotes.length +
-    filteredUploadedFiles.length
-
-
-  /* ==========================================
-     TOTAL MATERIALS
-  ========================================== */
-
-  const totalStudyMaterials =
-
-    notes.length +
-    uploadedFiles.length
-
-
-  /* ==========================================
-     QUESTION HISTORY
-  ========================================== */
-
-  let totalQuestions = 0
-
-  const savedHistory =
-    localStorage.getItem(
-      'studymateHistory'
-    )
-
-
-  if (savedHistory) {
+    if (!confirmDelete) return
 
     try {
+      await deletePDF(file.documentId)
 
-      const history =
-        JSON.parse(savedHistory)
+      const updatedFiles = uploadedFiles.filter(item => item.id !== id)
 
-      if (Array.isArray(history)) {
+      setUploadedFiles(updatedFiles)
+      localStorage.setItem(fileStorageKey, JSON.stringify(updatedFiles))
 
-        totalQuestions =
-          history.length
+      window.dispatchEvent(new Event('studymateFilesChanged'))
 
-      }
-
+      alert('PDF deleted successfully!')
     } catch (error) {
-
-      totalQuestions = 0
-
+      alert(error.message || 'Failed to delete PDF')
     }
-
   }
 
+  // SEARCH
+  const filteredNotes = notes.filter(note =>
+    note.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    note.description.toLowerCase().includes(searchTerm.toLowerCase())
+  )
 
-  /* ==========================================
-     PAGE
-  ========================================== */
+  const filteredUploadedFiles = uploadedFiles.filter(file =>
+    file.name.toLowerCase().includes(searchTerm.toLowerCase())
+  )
+
+  const totalStudyMaterials = notes.length + uploadedFiles.length
+
+  // QUESTION HISTORY
+  let totalQuestions = 0
+
+  const savedHistory = localStorage.getItem('studymateHistory')
+
+  if (savedHistory) {
+    try {
+      const history = JSON.parse(savedHistory)
+
+      if (Array.isArray(history)) {
+        totalQuestions = history.length
+      }
+    } catch {
+      totalQuestions = 0
+    }
+  }
+
+  const formatFileSize = (size) => {
+    if (!size) return 'PDF document'
+    return `${(size / 1024 / 1024).toFixed(2)} MB`
+  }
 
   return (
-
     <div className="notes-page-layout">
 
       <DashboardSidebar />
 
-
       <main className="notes-page">
-
         <div className="notes-container">
 
-
-          {/* ==================================
-              PAGE HEADER
-          ================================== */}
-
-          <div className="notes-header">
-
+          {/* HEADER */}
+          <header className="workspace-header">
             <div>
+              <span className="notes-label">YOUR PERSONAL LIBRARY</span>
+              <h1>My Notes<span>.</span></h1>
+              <p>
+                Everything you need to learn, organized in one place.
+              </p>
+            </div>
 
-              <span className="notes-label">
+            <div className="workspace-status">
+              <span className="status-dot"></span>
+              AI System Ready
+            </div>
+          </header>
 
-                YOUR STUDY MATERIAL
+          {/* STATS */}
+          <section className="workspace-stats">
 
+            <div className="workspace-stat">
+              <div className="stat-symbol">▤</div>
+              <div>
+                <span>DOCUMENTS</span>
+                <strong>{totalStudyMaterials}</strong>
+                <small>Your study library</small>
+              </div>
+            </div>
+
+            <div className="workspace-stat">
+              <div className="stat-symbol gold-symbol">✦</div>
+              <div>
+                <span>AI STATUS</span>
+                <strong className="stat-ready">Ready</strong>
+                <small>Assistant operational</small>
+              </div>
+            </div>
+
+            <div className="workspace-stat">
+              <div className="stat-symbol">◉</div>
+              <div>
+                <span>QUESTIONS ASKED</span>
+                <strong>{totalQuestions}</strong>
+                <small>Your learning activity</small>
+              </div>
+            </div>
+
+          </section>
+
+          {/* LIBRARY TOOLBAR */}
+          <section className="library-section">
+
+            <div className="library-heading">
+              <div>
+                <span className="notes-label">YOUR COLLECTION</span>
+                <h2>Recent Documents</h2>
+              </div>
+
+              <span className="library-total">
+                {totalStudyMaterials} DOCUMENTS
               </span>
-
-
-              <h1>
-                My Notes
-              </h1>
-
-
-              <p>
-
-                Manage and organize all your study
-                materials in one place.
-
-              </p>
-
             </div>
 
-          </div>
+            <div className="workspace-toolbar">
 
-
-
-          {/* ==================================
-              SEARCH
-          ================================== */}
-
-          <div className="notes-search">
-
-            <span>
-              🔍
-            </span>
-
-
-            <input
-
-              type="text"
-
-              placeholder="Search your notes..."
-
-              value={searchTerm}
-
-              onChange={(e) =>
-                setSearchTerm(
-                  e.target.value
-                )
-              }
-
-            />
-
-          </div>
-
-
-
-          {/* ==================================
-              STUDY OVERVIEW
-          ================================== */}
-
-          <div className="notes-overview">
-
-
-            {/* MATERIALS */}
-
-            <div className="notes-overview-card">
-
-              <div className="overview-icon purple">
-
-                📚
-
-              </div>
-
-
-              <div>
-
-                <span>
-                  STUDY MATERIALS
-                </span>
-
-
-                <strong>
-                  {totalStudyMaterials}
-                </strong>
-
-              </div>
-
-            </div>
-
-
-
-            {/* AI STATUS */}
-
-            <div className="notes-overview-card">
-
-              <div className="overview-icon blue">
-
-                ✦
-
-              </div>
-
-
-              <div>
-
-                <span>
-                  AI STATUS
-                </span>
-
-
-                <strong>
-                  Ready
-                </strong>
-
-              </div>
-
-            </div>
-
-
-
-            {/* QUESTIONS */}
-
-            <div className="notes-overview-card">
-
-              <div className="overview-icon green">
-
-                💬
-
-              </div>
-
-
-              <div>
-
-                <span>
-                  QUESTIONS ASKED
-                </span>
-
-
-                <strong>
-                  {totalQuestions}
-                </strong>
-
-              </div>
-
-            </div>
-
-          </div>
-
-
-
-          {/* ==================================
-              NOTES GRID
-          ================================== */}
-
-          <div className="notes-grid">
-
-
-            {/* ==================================
-                DEFAULT NOTES
-            ================================== */}
-
-            {filteredNotes.map(
-              (note) => (
-
-                <div
-
-                  className="note-page-card"
-
-                  key={note.id}
-
-                >
-
-
-                  <div className="note-page-top">
-
-
-                    <div
-
-                      className={
-                        `note-page-icon ${note.color}`
-                      }
-
-                    >
-
-                      {note.icon}
-
-                    </div>
-
-
-                    <button
-
-                      className="note-delete-btn"
-
-                      onClick={() =>
-                        deleteNote(
-                          note.id
-                        )
-                      }
-
-                    >
-
-                      Delete
-
-                    </button>
-
-
-                  </div>
-
-
-
-                  <h3>
-                    {note.name}
-                  </h3>
-
-
-                  <p>
-                    {note.description}
-                  </p>
-
-
-
-                  <div className="note-page-footer">
-
-
-                    <span>
-
-                      📄 {note.pages}
-
-                    </span>
-
-
-                    <a
-
-                      href={
-                        `/ask-ai?note=${encodeURIComponent(
-                          note.name
-                        )}`
-                      }
-
-                      className="note-ask-ai"
-
-                    >
-
-                      Ask AI →
-
-                    </a>
-
-
-                  </div>
-
-
-                </div>
-
-              )
-            )}
-
-
-
-            {/* ==================================
-                UPLOADED PDF FILES
-            ================================== */}
-
-            {filteredUploadedFiles.map(
-              (file) => (
-
-                <div
-
-                  className="note-page-card"
-
-                  key={file.id}
-
-                >
-
-
-                  <div className="note-page-top">
-
-
-                    <div className="note-page-icon purple">
-
-                      📄
-
-                    </div>
-
-
-                    <button
-
-                      className="note-delete-btn"
-
-                      onClick={() =>
-                        deleteUploadedFile(
-                          file.id
-                        )
-                      }
-
-                    >
-
-                      Delete
-
-                    </button>
-
-
-                  </div>
-
-
-
-                  <h3>
-                    {file.name}
-                  </h3>
-
-
-                  <p>
-
-                    Uploaded PDF • {' '}
-
-                    {file.uploadedAt
-
-                      ? new Date(
-                          file.uploadedAt
-                        ).toLocaleDateString()
-
-                      : 'Recently'
-
-                    }
-
-                  </p>
-
-
-
-                  <div className="note-page-footer">
-
-
-                    <span>
-
-                      📄 {' '}
-
-                      {
-                        (
-                          file.size /
-                          1024 /
-                          1024
-                        ).toFixed(2)
-                      }
-
-                      {' '} MB
-
-                    </span>
-
-
-                    <a
-
-                                            href={
-                        `/ask-ai?note=${encodeURIComponent(
-                          file.name
-                        )}&doc=${encodeURIComponent(
-                          file.storedName || ''
-                        )}`
-                      }
-
-                      className="note-ask-ai"
-
-                    >
-
-                      Ask AI →
-
-                    </a>
-
-
-                  </div>
-
-
-                </div>
-
-              )
-            )}
-
-
-
-            {/* ==================================
-                NO SEARCH RESULTS
-            ================================== */}
-
-            {totalMaterials === 0 && (
-
-              <div className="no-notes-message">
-
-                <h3>
-                  No notes found
-                </h3>
-
-
-                <p>
-
-                  Try searching with
-                  another keyword.
-
-                </p>
-
-              </div>
-
-            )}
-
-
-
-            {/* ==================================
-                ADD NEW NOTES
-            ================================== */}
-
-            <div className="add-note-card">
-
-
-              <div className="add-note-icon">
-
-                +
-
-              </div>
-
-
-              <h3>
-                Add New Notes
-              </h3>
-
-
-              <p>
-
-                Upload your PDF study material
-                to start learning.
-
-              </p>
-
-
-              <label className="upload-pdf-button">
-
-                Upload PDF
-
-
+              <div className="workspace-search">
+                <span>⌕</span>
                 <input
-
-                  type="file"
-
-                  accept=".pdf"
-
-                  onChange={
-                    handleFileChange
-                  }
-
-                  hidden
-
+                  type="text"
+                  placeholder="Search your documents..."
+                  value={searchTerm}
+                  onChange={e => setSearchTerm(e.target.value)}
                 />
 
-              </label>
+                {searchTerm && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchTerm('')}
+                    aria-label="Clear search"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
 
+              <label className={`workspace-upload-button ${isUploading ? 'uploading' : ''}`}>
+                <span>{isUploading ? '◌' : '+'}</span>
+                {isUploading ? 'Uploading...' : 'Add Documents'}
+
+                <input
+                  type="file"
+                  accept=".pdf,application/pdf"
+                  onChange={handleFileChange}
+                  disabled={isUploading}
+                  hidden
+                />
+              </label>
 
             </div>
 
+            {/* DOCUMENT LIST */}
+            <div className="document-list">
 
-          </div>
+              {filteredNotes.map(note => (
+                <article className="document-row" key={note.id}>
 
+                  <div className="document-file-icon">
+                    {note.icon}
+                  </div>
+
+                  <div className="document-details">
+                    <h3>{note.name}</h3>
+                    <p>{note.description}</p>
+                  </div>
+
+                  <div className="document-meta">
+                    <span className="document-type">PDF</span>
+                    <span>{note.pages}</span>
+                    <small>{note.updated}</small>
+                  </div>
+
+                  <div className="document-actions">
+                    <a
+                      href={`/ask-ai?note=${encodeURIComponent(note.name)}`}
+                      className="document-ask-button"
+                    >
+                      ✦ Ask AI <span>→</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      className="document-delete-button"
+                      onClick={() => deleteNote(note.id)}
+                      title="Delete note"
+                      aria-label={`Delete ${note.name}`}
+                    >
+                      ×
+                    </button>
+                  </div>
+
+                </article>
+              ))}
+
+              {filteredUploadedFiles.map(file => (
+                <article className="document-row" key={file.id}>
+
+                  <div className="document-file-icon uploaded-icon">
+                    📄
+                  </div>
+
+                  <div className="document-details">
+                    <h3>{file.name}</h3>
+                    <p>Uploaded study material</p>
+                  </div>
+
+                  <div className="document-meta">
+                    <span className="document-type">PDF</span>
+                    <span>{formatFileSize(file.size)}</span>
+                    <small>
+                      {file.uploadedAt
+                        ? new Date(file.uploadedAt).toLocaleDateString()
+                        : 'Recently'}
+                    </small>
+                  </div>
+
+                  <div className="document-actions">
+                    <a
+                      href={`/ask-ai?note=${encodeURIComponent(file.name)}&doc=${encodeURIComponent(file.storedName || '')}`}
+                      className="document-ask-button"
+                    >
+                      ✦ Ask AI <span>→</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      className="document-delete-button"
+                      onClick={() => deleteUploadedFile(file.id)}
+                      title="Delete PDF"
+                      aria-label={`Delete ${file.name}`}
+                    >
+                      ×
+                    </button>
+                  </div>
+
+                </article>
+              ))}
+
+              {filteredNotes.length === 0 &&
+                filteredUploadedFiles.length === 0 && (
+                  <div className="workspace-empty">
+                    <span>⌕</span>
+                    <h3>No documents found</h3>
+                    <p>
+                      Try another search term or upload a new PDF.
+                    </p>
+                  </div>
+                )}
+
+            </div>
+
+            {/* UPLOAD AREA */}
+            <div className="workspace-drop-area">
+              <div className="drop-icon">↑</div>
+
+              <div className="drop-content">
+                <h3>Add documents to your library</h3>
+                <p>
+                  Upload your PDF study materials and let StudyMate AI
+                  understand your notes.
+                </p>
+              </div>
+
+              <label className={`drop-upload-button ${isUploading ? 'uploading' : ''}`}>
+                {isUploading ? 'Uploading...' : 'Upload PDF'}
+                <input
+                  type="file"
+                  accept=".pdf,application/pdf"
+                  onChange={handleFileChange}
+                  disabled={isUploading}
+                  hidden
+                />
+              </label>
+            </div>
+
+          </section>
+
+          <footer className="workspace-footer">
+            <span>✦ StudyMate AI</span>
+            <span>Study smarter. Not harder.</span>
+          </footer>
 
         </div>
-
       </main>
-
     </div>
-
   )
-
 }
-
 
 export default Notes

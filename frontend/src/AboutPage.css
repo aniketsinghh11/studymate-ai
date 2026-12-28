@@ -1,314 +1,363 @@
-/* ==========================================
+
+/* =========================================
    STUDYMATE AI - ABOUT PAGE
-   DARK NAVY PREMIUM
-========================================== */
+   OBSIDIAN + EMERALD GREEN THEME
+========================================= */
 
 .about-page {
-  background: #0B1535;
-  color: #F1F5FF;
   min-height: 100vh;
-  width: 100%;
+  background: #070910;
+  color: #F1F3FA;
   overflow-x: hidden;
+  font-family: Inter, sans-serif;
 }
 
-/* ================= HERO ================= */
+.about-container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
 
-.about-page .inner-hero {
-  background: linear-gradient(
-    135deg,
-    #101D45,
-    #172B59,
-    #253B70
-  );
+/* =========================================
+   HERO SECTION
+========================================= */
 
-  padding: 100px 20px 90px;
+.about-hero {
+  position: relative;
   text-align: center;
+  padding: 110px 20px 105px;
+  background:
+    radial-gradient(
+      ellipse at 75% 0%,
+      rgba(52, 145, 99, 0.20),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 15% 60%,
+      rgba(25, 105, 75, 0.13),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #070910,
+      #0A110F,
+      #080D0B
+    );
 }
 
-.about-page .inner-hero .container {
-  max-width: 900px;
-}
-
-/* BADGE */
-
-.about-page .hero-badge {
+.about-badge {
   display: inline-block;
-  background: #243768;
-  border: 1px solid #354A7C;
-  color: #B9A8FF;
-
-  padding: 10px 18px;
+  padding: 10px 19px;
   border-radius: 30px;
-
+  background: rgba(52, 145, 99, 0.14);
+  border: 1px solid rgba(83, 170, 125, 0.30);
+  color: #8FE0B2;
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
 }
 
-/* HEADING */
-
-.about-page .inner-hero h1 {
-  font-size: clamp(42px, 5vw, 66px);
-  line-height: 1.2;
-  font-weight: 750;
-  letter-spacing: -1.8px;
-
+.about-hero h1 {
+  max-width: 850px;
+  margin: 30px auto 22px;
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -2px;
   color: #FFFFFF;
-  margin: 28px 0 22px;
 }
 
-.about-page .inner-hero h1 span {
-  color: #A99AFF;
+.about-hero h1 span {
+  display: block;
+  color: #65D69A;
 }
 
-/* DESCRIPTION */
-
-.about-page .inner-hero p {
-  max-width: 650px;
-  margin: 0 auto;
-
-  color: #B9C6E2;
+.about-hero p {
+  max-width: 720px;
+  margin: auto;
+  color: #AABDB1;
   font-size: 16px;
   line-height: 1.9;
 }
 
-/* ================= ABOUT CONTENT ================= */
+/* =========================================
+   PURPOSE SECTION
+========================================= */
 
-.about-page .about-section {
-  background: #0B1535;
-  padding: 75px 0 90px;
+.about-purpose {
+  padding: 110px 0;
+  background:
+    radial-gradient(
+      ellipse at 10% 50%,
+      rgba(52, 145, 99, 0.12),
+      transparent 45%
+    ),
+    #070910;
 }
 
-.about-page .about-section .container {
-  max-width: 1200px;
+/* PURPOSE TWO COLUMN LAYOUT */
+
+.purpose-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75px;
+  align-items: center;
+  margin-bottom: 75px;
 }
 
-/* ABOUT BOX */
+/* LEFT HEADING */
 
-.about-page .about-box {
-  background: #142347;
-  border: 1px solid #263A65;
-  border-radius: 20px;
+.purpose-heading {
+  max-width: 500px;
+}
 
-  padding: 40px;
+.section-label {
+  display: inline-block;
+  color: #65D69A;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
   margin-bottom: 25px;
-
-  transition: all 0.3s ease;
 }
 
-.about-page .about-box:hover {
-  background: #192B51;
-  border-color: #6554B8;
-  transform: translateY(-4px);
+.purpose-heading h2 {
+  font-size: clamp(38px, 4.5vw, 58px);
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: #FFFFFF;
+  margin: 0;
 }
 
-/* BOX TITLE */
-
-.about-page .about-box h2 {
-  color: #F3F5FF;
-  font-size: 24px;
-  font-weight: 700;
-  margin-bottom: 18px;
+.purpose-heading h2 span {
+  display: block;
+  color: #65D69A;
 }
 
-/* BOX TEXT */
+/* RIGHT DESCRIPTION */
 
-.about-page .about-box p {
-  color: #AAB8D6;
+.purpose-description {
+  padding-left: 30px;
+  border-left: 1px solid rgba(83, 190, 130, 0.35);
+}
+
+.purpose-main-text {
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.6;
+  color: #E5F3E9;
+  margin-bottom: 20px;
+}
+
+.purpose-description p {
   font-size: 15px;
   line-height: 1.9;
-  margin-bottom: 0;
+  color: #AABDB1;
+  margin-bottom: 16px;
 }
 
-/* HIGHLIGHT */
+/* PURPOSE HIGHLIGHT */
 
-.about-page .about-highlight {
-  color: #A99AFF;
+.purpose-highlight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding: 16px 18px;
+  background: rgba(52, 145, 99, 0.10);
+  border: 1px solid rgba(83, 170, 125, 0.20);
+  border-radius: 12px;
+  color: #8FE0B2;
+  font-size: 13px;
   font-weight: 600;
 }
 
-/* ================= RESPONSIVE ================= */
+.purpose-highlight-icon {
+  color: #65D69A;
+  font-size: 18px;
+}
+
+/* =========================================
+   FEATURE GRID
+========================================= */
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+/* FEATURE CARDS */
+
+.about-feature-card {
+  padding: 38px 34px;
+  min-height: 250px;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(24, 42, 33, 0.95),
+    rgba(11, 20, 16, 0.98)
+  );
+  border: 1px solid rgba(83, 170, 125, 0.20);
+  transition: all 0.3s ease;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(83, 190, 130, 0.55);
+  box-shadow: 0 15px 40px rgba(35, 120, 75, 0.15);
+  background: linear-gradient(
+    145deg,
+    #192F25,
+    #101E18
+  );
+}
+
+/* FEATURE ICON */
+
+.about-feature-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(52, 145, 99, 0.17);
+  font-size: 29px;
+  margin-bottom: 25px;
+}
+
+.about-feature-card h3 {
+  color: #F3F8F4;
+  font-size: 21px;
+  font-weight: 750;
+  margin-bottom: 15px;
+}
+
+.about-feature-card p {
+  color: #AABDB1;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* =========================================
+   BOTTOM SECTION
+========================================= */
+
+.about-bottom {
+  padding: 75px 20px;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(52, 145, 99, 0.15),
+      transparent 65%
+    ),
+    #080D0B;
+  border-top: 1px solid rgba(83, 170, 125, 0.12);
+}
+
+.about-bottom h2 {
+  max-width: 800px;
+  margin: 0 auto 18px;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.3;
+}
+
+.about-bottom h2 span {
+  color: #65D69A;
+}
+
+.about-bottom p {
+  color: #AABDB1;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.about-page .navbar {
+  background: #080D0B !important;
+}
+
+.about-page .navbar-brand {
+  color: #FFFFFF !important;
+}
+
+.about-page .navbar .nav-link {
+  color: #D9E2DC !important;
+}
+
+.about-page .navbar .nav-link:hover {
+  color: #65D69A !important;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 768px) {
-  .about-page .inner-hero {
-    padding: 75px 20px;
+
+  .about-hero {
+    padding: 80px 20px;
   }
 
-  .about-page .inner-hero h1 {
+  .about-hero h1 {
     font-size: 44px;
     letter-spacing: -1px;
   }
 
-  .about-page .about-section {
-    padding: 55px 20px;
+  .about-purpose {
+    padding: 75px 0;
   }
 
-  .about-page .about-box {
-    padding: 28px 24px;
+  .purpose-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    margin-bottom: 50px;
   }
 
-  .about-page .about-box h2 {
-    font-size: 21px;
+  .purpose-description {
+    padding-left: 20px;
+  }
+
+  .purpose-heading h2 {
+    font-size: 40px;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+
+  .about-feature-card {
+    padding: 30px 25px;
   }
 }
 
 @media (max-width: 480px) {
-  .about-page .inner-hero h1 {
+
+  .about-hero h1 {
     font-size: 36px;
   }
 
-  .about-page .about-box {
-    padding: 24px 20px;
-  }
-}
-/* ===== OUR PURPOSE ALIGNMENT ===== */
-
-.about-page .about-section {
-  text-align: center;
-}
-
-.about-page .about-section .container {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.about-page .about-box {
-  text-align: left;
-}
-
-/* Purpose heading */
-.about-page .about-section h1,
-.about-page .about-section h2 {
-  text-align: center;
-}
-
-/* Description alignment */
-.about-page .about-section p {
-  line-height: 1.9;
-}
-
-/* Purpose cards */
-.about-page .about-section .row {
-  display: flex;
-  align-items: stretch;
-}
-
-.about-page .about-section .row > div {
-  display: flex;
-}
-
-.about-page .about-box {
-  width: 100%;
-  height: 100%;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .about-page .about-box {
-    padding: 28px 22px;
-  }
-}
-/* ===== ABOUT PURPOSE ALIGNMENT ===== */
-
-.about-page .about-content-section {
-  background: #0B1535;
-  padding: 80px 0;
-}
-
-.about-page .about-purpose-heading {
-  max-width: 760px;
-  margin: 0 auto 50px;
-}
-
-.about-page .about-purpose-heading .section-badge {
-  display: inline-block;
-  margin-bottom: 18px;
-}
-
-.about-page .about-purpose-heading h2 {
-  color: #F3F5FF;
-  font-size: clamp(36px, 4vw, 52px);
-  font-weight: 750;
-  text-align: center;
-  margin-bottom: 22px;
-}
-
-.about-page .about-purpose-heading h2 span {
-  color: #A99AFF;
-}
-
-.about-page .about-purpose-heading p {
-  color: #AAB8D6;
-  font-size: 15px;
-  line-height: 1.9;
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 12px;
-}
-
-/* CARDS */
-
-.about-page .about-purpose-cards {
-  align-items: stretch;
-}
-
-.about-page .about-purpose-cards > div {
-  display: flex;
-}
-
-.about-page .about-highlight-card {
-  width: 100%;
-  height: 100%;
-  min-height: 230px;
-  padding: 32px;
-
-  background: #142347;
-  border: 1px solid #263A65;
-  border-radius: 20px;
-
-  text-align: left;
-
-  transition: 0.3s ease;
-}
-
-.about-page .about-highlight-card:hover {
-  transform: translateY(-5px);
-  background: #192B51;
-  border-color: #6554B8;
-}
-
-.about-page .about-highlight-icon {
-  font-size: 32px;
-  margin-bottom: 20px;
-}
-
-.about-page .about-highlight-card h3 {
-  color: #F3F5FF;
-  font-size: 20px;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
-
-.about-page .about-highlight-card p {
-  color: #AAB8D6;
-  font-size: 14px;
-  line-height: 1.8;
-  margin: 0;
-}
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-  .about-page .about-content-section {
-    padding: 55px 20px;
+  .about-hero p {
+    font-size: 14px;
   }
 
-  .about-page .about-purpose-heading {
-    margin-bottom: 35px;
+  .purpose-heading h2 {
+    font-size: 34px;
   }
 
-  .about-page .about-highlight-card {
-    min-height: auto;
-    padding: 26px;
+  .purpose-main-text {
+    font-size: 18px;
   }
+
+  .purpose-description p {
+    font-size: 14px;
+  }
+
 }

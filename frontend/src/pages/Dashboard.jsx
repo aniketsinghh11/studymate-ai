@@ -1,953 +1,351 @@
+
 import { useEffect, useState } from 'react'
-
-import {
-  useLocation,
-  useNavigate,
-  Link
-} from 'react-router-dom'
-
+import { useNavigate } from 'react-router-dom'
+import { uploadPDF, deletePDF } from '../api'
 import DashboardSidebar from '../components/DashboardSidebar'
-
+import '../Dashboard.css'
 
 function Dashboard() {
-
   const navigate = useNavigate()
 
-  const location = useLocation()
+  const [isChecking, setIsChecking] = useState(true)
+  const [userName, setUserName] = useState('Student')
+  const [uploadedFiles, setUploadedFiles] = useState([])
+  const [totalNotes, setTotalNotes] = useState(0)
+  const [totalQuestions, setTotalQuestions] = useState(0)
+  const [isUploading, setIsUploading] = useState(false)
+  const [deletingFileId, setDeletingFileId] = useState(null)
 
-
-  // ================================
-  // STATES
-  // ================================
-
-  const [isChecking, setIsChecking] =
-    useState(true)
-
-  const [userName, setUserName] =
-    useState('Student')
-
-  const [uploadedFiles, setUploadedFiles] =
-    useState([])
-
-  const [totalNotes, setTotalNotes] =
-    useState(3)
-
-  const [totalQuestions, setTotalQuestions] =
-    useState(0)
-
-  const [recentQuestions, setRecentQuestions] =
-    useState([])
-
-
-  // ================================
   // LOAD DASHBOARD DATA
-  // ================================
-
   useEffect(() => {
-
     const loadDashboardData = () => {
-
-      // ================================
-      // CHECK LOGIN
-      // ================================
-
-      const isLoggedIn =
-        localStorage.getItem(
-          'studymateLoggedIn'
-        )
-
+      const isLoggedIn = localStorage.getItem('studymateLoggedIn')
 
       if (isLoggedIn !== 'true') {
-
-        navigate(
-          '/login',
-          { replace: true }
-        )
-
+        navigate('/login', { replace: true })
         return
       }
 
+      const savedName = localStorage.getItem('studymateName')
+      setUserName(savedName || 'Student')
 
-      // ================================
-      // GET USER NAME
-      // ================================
-
-      const savedName =
-        localStorage.getItem(
-          'studymateName'
-        )
-
-
-      setUserName(
-        savedName || 'Student'
-      )
-
-
-      // ================================
-      // GET USER EMAIL
-      // ================================
-
-      const userEmail =
-        localStorage.getItem(
-          'studymateEmail'
-        ) || 'guest'
-
-
-      // ================================
-      // GET UPLOADED PDF FILES
-      // ================================
-
-      const fileStorageKey =
-        `studymateFiles_${userEmail}`
-
-      const savedFiles =
-        localStorage.getItem(
-          fileStorageKey
-        )
-
+      const userEmail = localStorage.getItem('studymateEmail') || 'guest'
+      const fileStorageKey = `studymateFiles_${userEmail}`
 
       let currentFiles = []
 
+      try {
+        const savedFiles = localStorage.getItem(fileStorageKey)
+        const files = savedFiles ? JSON.parse(savedFiles) : []
 
-      if (savedFiles) {
-
-        try {
-
-          const files =
-            JSON.parse(savedFiles)
-
-
-          if (Array.isArray(files)) {
-
-            currentFiles = files
-
-          }
-
-        } catch (error) {
-
-          console.log(
-            'Could not load uploaded files:',
-            error
-          )
-
+        if (Array.isArray(files)) {
+          currentFiles = files
         }
-
+      } catch (error) {
+        console.log('Could not load uploaded files:', error)
       }
 
-
-      setUploadedFiles(
-        currentFiles
-      )
-
-
-      // ================================
-      // TOTAL NOTES
-      // ================================
-
-      setTotalNotes(
-        3 + currentFiles.length
-      )
-
-
-      // ================================
-      // GET QUESTION HISTORY
-      // ================================
-
-      const savedHistory =
-        localStorage.getItem(
-          'studymateHistory'
-        )
-
+      setUploadedFiles(currentFiles)
+      setTotalNotes(currentFiles.length)
 
       let currentHistory = []
 
+      try {
+        const savedHistory = localStorage.getItem('studymateHistory')
+        const history = savedHistory ? JSON.parse(savedHistory) : []
 
-      if (savedHistory) {
-
-        try {
-
-          const history =
-            JSON.parse(savedHistory)
-
-
-          if (Array.isArray(history)) {
-
-            currentHistory = history
-
-          }
-
-        } catch (error) {
-
-          console.log(
-            'Could not load question history:',
-            error
-          )
-
+        if (Array.isArray(history)) {
+          currentHistory = history
         }
-
+      } catch (error) {
+        console.log('Could not load question history:', error)
       }
 
-
-      // ================================
-      // TOTAL QUESTIONS
-      // ================================
-
-      setTotalQuestions(
-        currentHistory.length
-      )
-
-
-      // ================================
-      // RECENT QUESTIONS
-      // ================================
-
-      setRecentQuestions(
-        currentHistory
-          .slice(-4)
-          .reverse()
-      )
-
-
-      // ================================
-      // FINISHED
-      // ================================
-
+      setTotalQuestions(currentHistory.length)
       setIsChecking(false)
-
     }
-
-
-    // ================================
-    // LOAD DATA
-    // ================================
 
     loadDashboardData()
 
-
-    // ================================
-    // PDF CHANGE EVENT
-    // ================================
-
-    window.addEventListener(
-      'studymateFilesChanged',
-      loadDashboardData
-    )
-
-
-    // ================================
-    // QUESTION CHANGE EVENT
-    // ================================
-
-    window.addEventListener(
-      'studymateHistoryChanged',
-      loadDashboardData
-    )
-
-
-    // ================================
-    // CLEANUP
-    // ================================
+    window.addEventListener('studymateFilesChanged', loadDashboardData)
+    window.addEventListener('studymateHistoryChanged', loadDashboardData)
 
     return () => {
+      window.removeEventListener('studymateFilesChanged', loadDashboardData)
+      window.removeEventListener('studymateHistoryChanged', loadDashboardData)
+    }
+  }, [navigate])
 
-      window.removeEventListener(
-        'studymateFilesChanged',
-        loadDashboardData
-      )
+  // UPLOAD PDF
+  const handleFileChange = async (event) => {
+    const file = event.target.files[0]
 
+    if (!file) return
 
-      window.removeEventListener(
-        'studymateHistoryChanged',
-        loadDashboardData
-      )
-
+    if (
+      file.type !== 'application/pdf' &&
+      !file.name.toLowerCase().endsWith('.pdf')
+    ) {
+      alert('Please select a PDF file only.')
+      event.target.value = ''
+      return
     }
 
-  }, [
-    navigate,
-    location
-  ])
+    setIsUploading(true)
 
+    try {
+      const result = await uploadPDF(file)
 
-  // ================================
-  // LOADING
-  // ================================
+      const userEmail = localStorage.getItem('studymateEmail') || 'guest'
+      const fileStorageKey = `studymateFiles_${userEmail}`
+
+      const fileData = {
+        id: Date.now(),
+        name: file.name,
+        size: file.size,
+        type: 'application/pdf',
+        uploadedAt: new Date().toISOString(),
+        documentId: result.documentId,
+        chunkCount: result.chunkCount,
+        storedName: result.fileName
+      }
+
+      const updatedFiles = [...uploadedFiles, fileData]
+
+      setUploadedFiles(updatedFiles)
+
+      localStorage.setItem(
+        fileStorageKey,
+        JSON.stringify(updatedFiles)
+      )
+
+      setTotalNotes(updatedFiles.length)
+
+      window.dispatchEvent(
+        new Event('studymateFilesChanged')
+      )
+
+      alert('PDF uploaded successfully!')
+
+    } catch (error) {
+      alert(error.message || 'PDF upload failed. Please try again.')
+    } finally {
+      setIsUploading(false)
+      event.target.value = ''
+    }
+  }
+
+  // DELETE UPLOADED PDF
+  const handleDeleteFile = async (file) => {
+    if (deletingFileId !== null) return
+
+    if (!file.documentId) {
+      alert('Document ID missing. This PDF cannot be deleted from the server.')
+      return
+    }
+
+    const confirmDelete = window.confirm(
+      `Are you sure you want to delete ${file.name}?`
+    )
+
+    if (!confirmDelete) return
+
+    setDeletingFileId(file.id)
+
+    try {
+      await deletePDF(file.documentId)
+
+      const userEmail = localStorage.getItem('studymateEmail') || 'guest'
+      const fileStorageKey = `studymateFiles_${userEmail}`
+
+      const updatedFiles = uploadedFiles.filter(
+        item => item.id !== file.id
+      )
+
+      setUploadedFiles(updatedFiles)
+      setTotalNotes(updatedFiles.length)
+
+      localStorage.setItem(
+        fileStorageKey,
+        JSON.stringify(updatedFiles)
+      )
+
+      window.dispatchEvent(
+        new Event('studymateFilesChanged')
+      )
+
+      alert('PDF deleted successfully!')
+
+    } catch (error) {
+      alert(error.message || 'Failed to delete PDF')
+    } finally {
+      setDeletingFileId(null)
+    }
+  }
 
   if (isChecking) {
     return null
   }
 
-
-  // ================================
-  // USER INITIAL
-  // ================================
-
-  const userInitial =
-    userName
-      .charAt(0)
-      .toUpperCase()
-
-
-  // ================================
-  // DASHBOARD
-  // ================================
+  const userInitial = userName.charAt(0).toUpperCase()
 
   return (
-
     <div className="dashboard-page">
-
-
-      {/* ================================
-          SIDEBAR
-      ================================= */}
 
       <DashboardSidebar />
 
-
-      {/* ================================
-          MAIN DASHBOARD
-      ================================= */}
-
       <main className="dashboard-main">
-
         <div className="dashboard-container">
 
-
-          {/* ================================
-              WELCOME
-          ================================= */}
-
+          {/* WELCOME */}
           <div className="dashboard-welcome">
-
             <div>
-
               <span className="dashboard-greeting">
                 Good Evening 👋
               </span>
 
-
-              <h1>
-                Welcome back, {userName}
-              </h1>
-
+              <h1>Welcome back, {userName}</h1>
 
               <p>
                 Ready to continue your learning journey?
               </p>
-
             </div>
 
-
-            {/* PROFILE */}
-
             <div className="dashboard-profile">
-
               <div className="profile-avatar">
                 {userInitial}
               </div>
 
-
               <div>
-
-                <strong>
-                  {userName}
-                </strong>
-
-                <small>
-                  Student
-                </small>
-
+                <strong>{userName}</strong>
+                <small>Student</small>
               </div>
-
             </div>
-
           </div>
 
-
-          {/* ================================
-              STATISTICS
-          ================================= */}
-
+          {/* STATISTICS */}
           <div className="dashboard-stats">
 
-
-            {/* TOTAL NOTES */}
-
             <div className="dashboard-stat-card">
-
-              <div className="dashboard-stat-icon purple">
-                📚
-              </div>
-
-
+              <div className="dashboard-stat-icon purple">📚</div>
               <div>
-
-                <span>
-                  Total Notes
-                </span>
-
-                <strong>
-                  {totalNotes}
-                </strong>
-
+                <span>Total Notes</span>
+                <strong>{totalNotes}</strong>
               </div>
-
             </div>
 
-
-            {/* QUESTIONS ASKED */}
-
             <div className="dashboard-stat-card">
-
-              <div className="dashboard-stat-icon blue">
-                💬
-              </div>
-
-
+              <div className="dashboard-stat-icon blue">💬</div>
               <div>
-
-                <span>
-                  Questions Asked
-                </span>
-
-                <strong>
-                  {totalQuestions}
-                </strong>
-
+                <span>Questions Asked</span>
+                <strong>{totalQuestions}</strong>
               </div>
-
-            </div>
-
-
-            {/* LEARNING PROGRESS */}
-
-            <div className="dashboard-stat-card">
-
-              <div className="dashboard-stat-icon green">
-                📈
-              </div>
-
-
-              <div>
-
-                <span>
-                  Learning Progress
-                </span>
-
-                <strong>
-                  78%
-                </strong>
-
-              </div>
-
             </div>
 
           </div>
 
+          {/* UPLOAD NOTES SECTION */}
+          <section className="dashboard-upload-section">
 
-          {/* ================================
-              AI ASSISTANT
-          ================================= */}
+            <div className="dashboard-upload-heading">
+              <span>YOUR STUDY LIBRARY</span>
 
-          <div className="dashboard-ai-card">
+              <h2>Upload Your Study Notes</h2>
 
-            <div className="ai-card-content">
-
-              <div className="ai-card-icon">
-                ✦
-              </div>
-
-
-              <div>
-
-                <span>
-                  AI STUDY ASSISTANT
-                </span>
-
-
-                <h2>
-                  What would you like to learn today?
-                </h2>
-
-
-                <p>
-                  Ask questions based on your uploaded
-                  study materials.
-                </p>
-
-              </div>
-
+              <p>
+                Upload your PDF study materials and let StudyMate AI
+                help you understand your subjects.
+              </p>
             </div>
 
+            <label className="dashboard-upload-box">
 
-            {/* AI INPUT */}
+              <div className="dashboard-upload-icon">
+                <span>☁</span>
+              </div>
 
-            <div className="dashboard-ai-input">
+              <h3>
+                {isUploading
+                  ? 'Uploading your PDF...'
+                  : 'Drop your study materials here'}
+              </h3>
+
+              <p>
+                Or click below to browse files from your computer.
+              </p>
+
+              <span className="dashboard-upload-button">
+                {isUploading ? 'Please wait...' : '+ Choose PDF'}
+              </span>
+
+              <small>Supported format: PDF only</small>
 
               <input
-                type="text"
-                placeholder="Ask something about your notes..."
-                id="dashboardQuestion"
+                type="file"
+                accept=".pdf,application/pdf"
+                onChange={handleFileChange}
+                disabled={isUploading}
+                hidden
               />
 
-
-              <Link
-                to="/ask-ai"
-
-                onClick={(e) => {
-
-                  const input =
-                    document.getElementById(
-                      'dashboardQuestion'
-                    )
-
-
-                  const question =
-                    input
-                      ? input.value.trim()
-                      : ''
-
-
-                  if (question !== '') {
-
-                    e.currentTarget.href =
-                      `/ask-ai?question=${encodeURIComponent(
-                        question
-                      )}`
-
-                  }
-
-                }}
-              >
-                Ask AI →
-              </Link>
-
-            </div>
-
-          </div>
-
-
-          {/* ================================
-              RECENT NOTES
-          ================================= */}
-
-          <div className="dashboard-section-header">
-
-            <div>
-
-              <span>
-                YOUR MATERIALS
-              </span>
-
-
-              <h2>
-                Recent Notes
-              </h2>
-
-            </div>
-
-
-            <Link to="/notes">
-              View All →
-            </Link>
-
-          </div>
-
-
-          <div className="dashboard-notes">
-
-
-            {/* ================================
-                UPLOADED PDFs
-            ================================= */}
-
-            {uploadedFiles
-              .slice(-3)
-              .reverse()
-              .map((file) => (
-
-                <Link
-                  key={file.id}
-                  to={`/ask-ai?note=${encodeURIComponent(
-                    file.name
-                  )}`}
-                  className="dashboard-note-card"
-                >
-
-                  <div className="note-card-icon purple">
-                    📄
-                  </div>
-
-
-                  <div className="note-card-info">
-
-                    <h3>
-                      {file.name}
-                    </h3>
-
-
-                    <p>
-                      PDF • Uploaded recently
-                    </p>
-
-                  </div>
-
-
-                  <span className="note-arrow">
-                    →
-                  </span>
-
-                </Link>
-
-              ))}
-
-
-            {/* ================================
-                DEFAULT NOTE 1
-            ================================= */}
-
-            <Link
-              to="/ask-ai?note=Data%20Structures"
-              className="dashboard-note-card"
-            >
-
-              <div className="note-card-icon purple">
-                📕
-              </div>
-
-
-              <div className="note-card-info">
-
-                <h3>
-                  Data Structures
-                </h3>
-
-
-                <p>
-                  42 pages • Updated today
-                </p>
-
-              </div>
-
-
-              <span className="note-arrow">
-                →
-              </span>
-
-            </Link>
-
-
-            {/* ================================
-                DEFAULT NOTE 2
-            ================================= */}
-
-            <Link
-              to="/ask-ai?note=Java%20Programming"
-              className="dashboard-note-card"
-            >
-
-              <div className="note-card-icon blue">
-                📘
-              </div>
-
-
-              <div className="note-card-info">
-
-                <h3>
-                  Java Programming
-                </h3>
-
-
-                <p>
-                  35 pages • Updated yesterday
-                </p>
-
-              </div>
-
-
-              <span className="note-arrow">
-                →
-              </span>
-
-            </Link>
-
-
-            {/* ================================
-                DEFAULT NOTE 3
-            ================================= */}
-
-            <Link
-              to="/ask-ai?note=Software%20Engineering"
-              className="dashboard-note-card"
-            >
-
-              <div className="note-card-icon orange">
-                📙
-              </div>
-
-
-              <div className="note-card-info">
-
-                <h3>
-                  Software Engineering
-                </h3>
-
-
-                <p>
-                  28 pages • Updated 2 days ago
-                </p>
-
-              </div>
-
-
-              <span className="note-arrow">
-                →
-              </span>
-
-            </Link>
-
-          </div>
-
-
-          {/* ================================
-              RECENT QUESTIONS
-          ================================= */}
-
-          <div className="dashboard-section-header">
-
-            <div>
-
-              <span>
-                AI ACTIVITY
-              </span>
-
-
-              <h2>
-                Recent Questions
-              </h2>
-
-            </div>
-
-
-            <Link to="/ask-ai">
-              Ask AI →
-            </Link>
-
-          </div>
-
-
-          <div className="dashboard-questions">
-
-            {recentQuestions.length > 0 ? (
-
-              recentQuestions.map(
-                (item) => (
-
-                  <Link
-                    key={item.id}
-                    to={`/ask-ai?question=${encodeURIComponent(
-                      item.question
-                    )}`}
-                    className="dashboard-question-card"
+            </label>
+
+            {/* UPLOADED FILES */}
+            {uploadedFiles.length > 0 && (
+              <div className="dashboard-uploaded-list">
+
+                <div className="dashboard-uploaded-header">
+                  <h3>Uploaded Materials</h3>
+                  <span>{uploadedFiles.length} files</span>
+                </div>
+
+                {uploadedFiles.map((file) => (
+                  <div
+                    className="dashboard-uploaded-file"
+                    key={file.id}
                   >
 
-                    <div className="question-icon">
-                      ✦
+                    <div className="dashboard-file-icon">
+                      📄
                     </div>
 
-
-                    <div className="question-info">
-
-                      <h3>
-                        {item.question}
-                      </h3>
-
-
-                      <p>
-                        📚 {item.note || 'Study Materials'}
-                      </p>
-
+                    <div className="dashboard-file-info">
+                      <strong>{file.name}</strong>
+                      <small>
+                        PDF • Uploaded successfully
+                      </small>
                     </div>
 
+                    <a
+                      href={`/ask-ai?note=${encodeURIComponent(file.name)}&doc=${encodeURIComponent(file.storedName || '')}`}
+                      className="dashboard-file-link"
+                    >
+                      Ask AI →
+                    </a>
 
-                    <span className="question-arrow">
-                      →
-                    </span>
+                    <button
+                      type="button"
+                      className="dashboard-delete-btn"
+                      onClick={() => handleDeleteFile(file)}
+                      disabled={deletingFileId !== null}
+                    >
+                      {deletingFileId === file.id
+                        ? 'Deleting...'
+                        : '🗑 Delete'}
+                    </button>
 
-                  </Link>
-
-                )
-              )
-
-            ) : (
-
-              <div className="dashboard-empty-questions">
-
-                <div className="empty-question-icon">
-                  💬
-                </div>
-
-
-                <div>
-
-                  <h3>
-                    No questions yet
-                  </h3>
-
-
-                  <p>
-                    Ask your first question to start
-                    your AI learning history.
-                  </p>
-
-                </div>
-
-
-                <Link to="/ask-ai">
-                  Ask AI →
-                </Link>
+                  </div>
+                ))}
 
               </div>
-
             )}
 
-          </div>
-
-
-          {/* ================================
-              QUICK ACTIONS
-          ================================= */}
-
-          <div className="dashboard-section-header quick-actions-header">
-
-            <div>
-
-              <span>
-                QUICK ACTIONS
-              </span>
-
-
-              <h2>
-                Continue Learning
-              </h2>
-
-            </div>
-
-          </div>
-
-
-          <div className="quick-actions">
-
-
-            {/* MY NOTES */}
-
-            <Link
-              to="/notes"
-              className="quick-action-card"
-            >
-
-              <div className="quick-action-icon purple">
-                📚
-              </div>
-
-
-              <div>
-
-                <h3>
-                  My Notes
-                </h3>
-
-
-                <p>
-                  Manage your study materials
-                </p>
-
-              </div>
-
-
-              <span>
-                →
-              </span>
-
-            </Link>
-
-
-            {/* ASK AI */}
-
-            <Link
-              to="/ask-ai"
-              className="quick-action-card"
-            >
-
-              <div className="quick-action-icon blue">
-                ✦
-              </div>
-
-
-              <div>
-
-                <h3>
-                  Ask AI
-                </h3>
-
-
-                <p>
-                  Ask questions from your notes
-                </p>
-
-              </div>
-
-
-              <span>
-                →
-              </span>
-
-            </Link>
-
-
-            {/* PROGRESS */}
-
-            <Link
-              to="/progress"
-              className="quick-action-card"
-            >
-
-              <div className="quick-action-icon green">
-                📈
-              </div>
-
-
-              <div>
-
-                <h3>
-                  My Progress
-                </h3>
-
-
-                <p>
-                  Track your learning progress
-                </p>
-
-              </div>
-
-
-              <span>
-                →
-              </span>
-
-            </Link>
-
-          </div>
-
+          </section>
 
         </div>
-
       </main>
-
     </div>
-
   )
 }
-
 
 export default Dashboard

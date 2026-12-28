@@ -1,198 +1,214 @@
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { signup, login } from "../api";
+import "../Register.css";
 
 function Register() {
   const navigate = useNavigate();
-  const [error, setError] = useState("");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  // ================================
-  // REGISTER USER
-  // ================================
+  const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleRegister = async (e) => {
     e.preventDefault();
     setError("");
 
-    // Remove unnecessary spaces
     const cleanName = name.trim();
     const cleanEmail = email.trim().toLowerCase();
 
-    // Check name
-    if (cleanName === "") {
-      alert("Please enter your full name.");
+    if (!cleanName || !cleanEmail || !password) {
+      setError("Please fill in all fields.");
       return;
     }
 
-    // Check email
-    if (cleanEmail === "") {
-      alert("Please enter your email.");
-      return;
-    }
-
-    // Check password
     if (password.length < 6) {
-      alert("Password must be at least 6 characters.");
+      setError("Password must be at least 6 characters.");
       return;
     }
 
     try {
-      await signup({ name: cleanName, email: cleanEmail, password });
+      setLoading(true);
 
-      const result = await login({ email: cleanEmail, password });
+      await signup({
+        name: cleanName,
+        email: cleanEmail,
+        password,
+      });
 
-      localStorage.setItem("token", result.token);
+      const data = await login({
+        email: cleanEmail,
+        password,
+      });
+
+      localStorage.setItem("token", data.token);
       localStorage.setItem("studymateName", cleanName);
       localStorage.setItem("studymateEmail", cleanEmail);
       localStorage.setItem("studymateLoggedIn", "true");
 
       navigate("/dashboard");
     } catch (err) {
-      alert(err.message);
+      setError(err.message || "Registration failed.");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="auth-page">
-      <div className="register-layout">
-        {/* ================================
-            LEFT INFORMATION PANEL
-        ================================= */}
+    <div className="register-page">
 
-        <div className="register-info">
-          <div className="register-badge">✦ AI-Powered Learning</div>
+      <div className="register-container">
 
-          <h2>
+        {/* LEFT SIDE */}
+
+        <div className="register-left">
+
+          <div className="register-badge">
+            ✦ AI-Powered Learning
+          </div>
+
+          <h1>
             Learn smarter.
             <br />
             <span>Grow faster.</span>
-          </h2>
+          </h1>
 
-          <p>
-            Create your StudyMate account and keep your notes, questions and
-            learning progress all in one place.
+          <p className="register-description">
+            Create your StudyMate account and keep your
+            notes, questions and learning progress all
+            in one place.
           </p>
 
-          <div className="register-benefits">
-            <div className="register-benefit">
-              <div className="register-benefit-icon">📚</div>
+          <div className="register-features">
 
-              <div className="register-benefit-text">
-                <strong>Keep your study materials</strong>
-                <span>Access your notes whenever you need them.</span>
+            <div className="register-feature">
+              <div className="feature-icon">📚</div>
+              <div>
+                <h3>Keep your study materials</h3>
+                <p>Access your notes whenever you need them.</p>
               </div>
             </div>
 
-            <div className="register-benefit">
-              <div className="register-benefit-icon">✦</div>
-
-              <div className="register-benefit-text">
-                <strong>Ask your AI Assistant</strong>
-                <span>Get simple answers from your study materials.</span>
+            <div className="register-feature">
+              <div className="feature-icon">✦</div>
+              <div>
+                <h3>Ask your AI Assistant</h3>
+                <p>Get simple answers from your study materials.</p>
               </div>
             </div>
 
-            <div className="register-benefit">
-              <div className="register-benefit-icon">📈</div>
-
-              <div className="register-benefit-text">
-                <strong>Track your progress</strong>
-                <span>See your learning activity in one place.</span>
+            <div className="register-feature">
+              <div className="feature-icon">↗</div>
+              <div>
+                <h3>Track your progress</h3>
+                <p>See your learning activity in one place.</p>
               </div>
             </div>
+
           </div>
+
+          <div className="register-decoration"></div>
+
         </div>
 
-        {/* ================================
-            RIGHT REGISTER FORM
-        ================================= */}
+        {/* RIGHT SIDE */}
 
-        <div className="register-form-side">
-          <div className="register-form">
-            {/* Logo */}
+        <div className="register-right">
 
-            <div className="register-logo">
-              <span>✦</span>
-              StudyMate <span>AI</span>
-            </div>
+          <div className="register-card">
 
-            {/* Heading */}
+            <Link to="/" className="register-logo">
+              <span>🎓</span>
+              StudyMate <strong>AI</strong>
+            </Link>
 
-            <h1>Create Account</h1>
+            <h2>Create Account</h2>
 
             <p className="register-subtitle">
               Start your smarter learning journey today.
             </p>
 
-            {/* Registration Form */}
-
             <form onSubmit={handleRegister}>
-              {/* Full Name */}
 
-              <div className="register-field">
+              <div className="register-input-group">
                 <label>Full Name</label>
-
-                <input
-                  type="text"
-                  placeholder="Enter your name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                />
+                <div className="register-input">
+                  <span>♙</span>
+                  <input
+                    type="text"
+                    placeholder="Enter your name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
               </div>
 
-              {/* Email */}
-
-              <div className="register-field">
+              <div className="register-input-group">
                 <label>Email</label>
-
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
+                <div className="register-input">
+                  <span>✉</span>
+                  <input
+                    type="email"
+                    placeholder="Enter your email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
               </div>
 
-              {/* Password */}
-
-              <div className="register-field">
+              <div className="register-input-group">
                 <label>Password</label>
+                <div className="register-input">
+                  <span>🔒</span>
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Create a password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
 
-                <input
-                  type="password"
-                  placeholder="Create a password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                />
+                  <button
+                    type="button"
+                    className="password-toggle"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? "Hide" : "Show"}
+                  </button>
+                </div>
               </div>
 
-              {/* Register Button */}
+              {error && (
+                <p className="register-error">{error}</p>
+              )}
 
-              <button type="submit" className="register-submit">
-                Create Account →
+              <button
+                type="submit"
+                className="register-button"
+                disabled={loading}
+              >
+                {loading ? "Creating Account..." : "Create Account →"}
               </button>
+
             </form>
 
-            <p className="register-note">
+            <p className="register-secure">
               Your account is stored securely in this demo.
             </p>
 
-            {/* Login Link */}
-
-            <p className="auth-bottom">
+            <p className="register-login">
               Already have an account?
-              <Link to="/login">Login</Link>
+              <Link to="/login"> Login</Link>
             </p>
+
           </div>
+
         </div>
+
       </div>
+
     </div>
   );
 }

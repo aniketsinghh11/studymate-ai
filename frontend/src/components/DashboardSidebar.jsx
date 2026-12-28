@@ -1,101 +1,54 @@
+
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 function DashboardSidebar() {
-
   const location = useLocation()
   const navigate = useNavigate()
 
   const handleLogout = () => {
-
     localStorage.removeItem('studymateLoggedIn')
-
     navigate('/login')
   }
 
-  return (
+  const menuItems = [
+    { path: '/dashboard', icon: '⌂', label: 'Dashboard' },
+    { path: '/notes', icon: '▤', label: 'My Notes' },
+    { path: '/ask-ai', icon: '✦', label: 'Ask AI' },
+    { path: '/history', icon: '◷', label: 'History' }
+  ]
 
+  return (
     <aside className="dashboard-sidebar">
 
-      <div className="sidebar-logo">
-
-        <span>✦</span>
-
-        StudyMate <strong>AI</strong>
-
-      </div>
 
 
       <div className="sidebar-section">
-
-        <p className="sidebar-label">
-          MAIN MENU
-        </p>
-
+        <p className="sidebar-label">MAIN MENU</p>
 
         <nav className="sidebar-nav">
-
-          <Link
-            to="/dashboard"
-            className={`sidebar-link ${
-              location.pathname === '/dashboard' ? 'active' : ''
-            }`}
-          >
-            <span className="sidebar-icon">⌂</span>
-            <span>Dashboard</span>
-          </Link>
-
-
-          <Link
-            to="/notes"
-            className={`sidebar-link ${
-              location.pathname === '/notes' ? 'active' : ''
-            }`}
-          >
-            <span className="sidebar-icon">📚</span>
-            <span>My Notes</span>
-          </Link>
-
-
-          <Link
-            to="/ask-ai"
-            className={`sidebar-link ${
-              location.pathname === '/ask-ai' ? 'active' : ''
-            }`}
-          >
-            <span className="sidebar-icon">✦</span>
-            <span>Ask AI</span>
-          </Link>
-
-
-          <Link
-            to="/progress"
-            className={`sidebar-link ${
-              location.pathname === '/progress' ? 'active' : ''
-            }`}
-          >
-            <span className="sidebar-icon">📈</span>
-            <span>Progress</span>
-          </Link>
-
-
-          <Link
-            to="/history"
-            className={`sidebar-link ${
-              location.pathname === '/history' ? 'active' : ''
-            }`}
-          >
-            <span className="sidebar-icon">🕘</span>
-            <span>History</span>
-          </Link>
-
+          {menuItems.map((item) => (
+            <Link
+              key={item.path}
+              to={item.path}
+              className={`sidebar-link ${
+                location.pathname === item.path ? 'active' : ''
+              }`}
+            >
+              <span className="sidebar-icon">{item.icon}</span>
+              <span>{item.label}</span>
+              {item.path === '/ask-ai' && (
+                <span className="sidebar-ai-badge">AI</span>
+              )}
+            </Link>
+          ))}
         </nav>
-
       </div>
 
-
       <div className="sidebar-bottom">
+        <div className="sidebar-divider"></div>
 
         <button
+          type="button"
           onClick={handleLogout}
           className="sidebar-link logout-link"
         >
@@ -103,10 +56,12 @@ function DashboardSidebar() {
           <span>Logout</span>
         </button>
 
+        <div className="sidebar-footer">
+          <span>✦</span> Study smarter. Not harder.
+        </div>
       </div>
 
     </aside>
-
   )
 }
 
